@@ -3,7 +3,40 @@
 Panel de control organizado como aplicación Django, con una plantilla base y
 una plantilla independiente para cada módulo.
 
+<p align="center">
+  <a href="https://github.com/whaomi23">
+    <img alt="GitHub: whaomi23" src="https://img.shields.io/badge/GitHub-whaomi23-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white">
+  </a>
+  <img alt="Visitas" src="https://komarev.com/ghpvc/?username=whaomi23&amp;label=Visitas&amp;style=for-the-badge&amp;color=7B61FF">
+  <img alt="Ingeniería de software" src="https://img.shields.io/badge/Software-Engineering-7B61FF?style=for-the-badge">
+</p>
+
+<p align="center">
+  <img alt="Python 3" src="https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white">
+  <img alt="Django 5.2" src="https://img.shields.io/badge/Django-5.2-092E20?style=for-the-badge&amp;logo=django&amp;logoColor=white">
+  <img alt="Java 11" src="https://img.shields.io/badge/Java-11-ED8B00?style=for-the-badge&amp;logo=openjdk&amp;logoColor=white">
+  <img alt="Android API 34+" src="https://img.shields.io/badge/Android-API%2034%2B-3DDC84?style=for-the-badge&amp;logo=android&amp;logoColor=white">
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&amp;logo=postgresql&amp;logoColor=white">
+  <img alt="Redis" src="https://img.shields.io/badge/Redis-Channel%20layer-DC382D?style=for-the-badge&amp;logo=redis&amp;logoColor=white">
+  <img alt="Socket.IO" src="https://img.shields.io/badge/Socket.IO-Mobile%20telemetry-010101?style=for-the-badge&amp;logo=socketdotio&amp;logoColor=white">
+</p>
+
 [![Short de ZRouter — abrir en YouTube](https://img.youtube.com/vi/_7oe2vZugIk/hq2.jpg)](https://youtube.com/shorts/_7oe2vZugIk)
+
+## Capturas del panel web
+
+Estas imágenes muestran las pantallas web compartidas del proyecto.
+
+<table>
+  <tr>
+    <td><img src="Apk/ZRG/docs/screenshots/panel-inicio.png" alt="Panel web: inicio y mapa de operaciones" width="480"></td>
+    <td><img src="Apk/ZRG/docs/screenshots/panel-usuarios.png" alt="Panel web: administración de usuarios" width="480"></td>
+  </tr>
+  <tr>
+    <td><img src="Apk/ZRG/docs/screenshots/panel-websockets.png" alt="Panel web: telemetría WebSockets" width="480"></td>
+    <td><img src="Apk/ZRG/docs/screenshots/panel-login.png" alt="Panel web: inicio de sesión" width="480"></td>
+  </tr>
+</table>
 
 ## Arquitectura global: clientes y servidor
 
