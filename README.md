@@ -165,6 +165,8 @@ La acción **Eliminar** borra permanentemente la cuenta y los datos relacionados
 no permite eliminar la cuenta activa ni al último superusuario activo, y muestra
 un aviso si una solicitud o dispositivo protegido impide el borrado.
 
+### Acceso desde la red local
+
 Para acceder desde otros equipos de la misma red LAN, inicia el servidor con
 `python manage.py runserver 0.0.0.0:8080` y permite el nombre de equipo o la IP
 mediante `DJANGO_ALLOWED_HOSTS`. La configuración local predeterminada ya
@@ -184,6 +186,8 @@ de la PC cambia, compílalo con
 `DJANGO_ALLOWED_HOSTS`. HTTP se permite solo para IP privadas en el APK debug;
 no uses esta conexión en redes públicas.
 
+### Registro de cuentas y documentos
+
 Para revisar solicitudes de registro, crea una cuenta de personal autorizado
 con `python manage.py createsuperuser`, inicia sesión y abre
 `/registro/revision/` (también aparece un acceso en el directorio de Usuarios).
@@ -195,6 +199,8 @@ públicos y haz cumplir el aviso de privacidad y los plazos de retención aplica
 El formulario de alta está disponible en `/registro/` y desde la pantalla de
 inicio de sesión. Acepta PDF/JPG/PNG de hasta 10 MB por archivo; las fotos deben
 ser JPG/PNG.
+
+### Rutas y estructura del panel
 
 Abre `http://127.0.0.1:8000/`. Las rutas de cada panel también están disponibles
 en `/usuarios/`, `/sesiones/`, `/websockets/`, `/soporte/`, `/organizacion/`,
@@ -211,6 +217,8 @@ están agrupados por base, componentes y layout en
 con sus controladores. El login mantiene sus estilos y scripts en
 `static/dashboard/login/`.
 
+### Chats y archivos
+
 Solo las cuentas activas aprobadas (y el personal autorizado) pueden usar los
 chats; las sesiones de demostración no habilitan mensajes. El chat privado 1:1
 permite adjuntar imágenes, PDF, DOCX y XLSX de hasta 10 MB por archivo, editar
@@ -222,6 +230,8 @@ permanecen en `private_uploads/` y solo las cuentas autorizadas pueden
 descargarlos.
 
 ## Telemetría móvil en tiempo real
+
+### Configuración del servidor
 
 En producción, configura `DJANGO_DEBUG=false`, `DJANGO_SECRET_KEY`,
 `DJANGO_ALLOWED_HOSTS` y `REDIS_URL`. PostgreSQL se configura mediante
@@ -243,29 +253,37 @@ python manage.py migrate
 daphne -b 127.0.0.1 -p 8000 zrouter_project.asgi:application
 ```
 
+### Servicio y comunicaciones
+
 Ejecuta Daphne como servicio detrás de Caddy en el mismo servidor, por eso
 escucha solo en `127.0.0.1`; para pruebas de desarrollo en LAN se documenta
 aparte el uso de `runserver 0.0.0.0`. Mantén las variables en el entorno del
 servicio, no en el APK ni en el repositorio. Al vincular Android, Django valida
 la cuenta y emite JWT más un token de dispositivo para Socket.IO; el dispositivo
 nunca recibe la contraseña de PostgreSQL.
+
 El [`Caddyfile`](./Caddyfile) usa `api.example.com` como dominio de ejemplo:
 sustitúyelo por un dominio propio antes de desplegar y configura ese mismo
 dominio en Django y en el build release de Android.
+
 La app conserva cada punto en su cola SQLite hasta recibir el ACK del evento
 Socket.IO `location`; los reintentos usan el mismo `eventId`. Android conecta
 por Socket.IO en `/socket.io/` mediante HTTP long-polling. El panel de navegador
 usa un WebSocket independiente en `/ws/dashboard/telemetry/`; su conexión está
 limitada a personal activo.
 
+### Persistencia y límites de telemetría
+
 La ingesta de telemetría continua actualmente mantiene el estado en memoria del
 proceso Django y no escribe puntos en `MobileTelemetryPoint` ni
 `TelemetryDeviceState`. Por tanto, reiniciar el proceso pierde ese estado;
 Redis distribuye actualizaciones entre instancias ASGI, pero no las conserva
 como historial. Los reportes puntuales de la API REST se almacenan aparte como
-`ZRouterReport`. El chat de equipo Android usa la API HTTP autenticada de Django,
-persiste mensajes y adjuntos, y sincroniza el historial reciente periódicamente.
-Este chat grupal es independiente del chat web 1:1. Temperatura ambiental llega
+`ZRouterReport`.
+
+El chat de equipo Android usa la API HTTP autenticada de Django, persiste
+mensajes y adjuntos, y sincroniza el historial reciente periódicamente. Este
+chat grupal es independiente del chat web 1:1. Temperatura ambiental llega
 desde Open-Meteo; temperatura del vehículo y odómetro permanecen opcionales
 hasta conectar sensores.
 
@@ -273,6 +291,8 @@ La guía ampliada de pantallas, permisos, almacenamiento y comunicaciones de
 Android está en [`Apk/ZRG/README.md`](./Apk/ZRG/README.md).
 
 ## API REST Android con JWT
+
+### Inicio de sesión y endpoints
 
 La app Android usa la misma cuenta Django y la misma base PostgreSQL del panel;
 no se conecta directamente a PostgreSQL. Instala las dependencias de
@@ -293,6 +313,8 @@ Endpoints disponibles:
 | `POST` | `/api/zrouter/reporte/` | JWT Bearer; valida y guarda un reporte atribuido al usuario autenticado. |
 | `GET` | `/api/zrouter/reportes/` | JWT Bearer; devuelve hasta 100 reportes del usuario autenticado. |
 
+### Reportes y almacenamiento
+
 Para las rutas protegidas, envía `Authorization: Bearer <access>`. El campo
 `payload` de un reporte debe ser un objeto JSON; la latitud y longitud se
 validan en sus rangos geográficos. El botón **Enviar reporte GPS ahora** crea
@@ -304,6 +326,8 @@ no los persiste en `MobileTelemetryPoint` ni `TelemetryDeviceState`; el estado
 se mantiene en memoria del proceso y se pierde al reiniciarlo. Redis distribuye
 eventos entre procesos, no actúa como histórico. Consulta la guía Android para
 el flujo completo y las limitaciones conocidas.
+
+### Configurar Android para desarrollo o producción
 
 En un emulador Android, configura la URL de desarrollo con
 `-PzrouterDjangoBaseUrl=http://10.0.2.2:8080/`. En un teléfono físico usa la IP
@@ -323,9 +347,13 @@ PowerShell así:
 Para un APK de producción, establece el dominio HTTPS con
 `-PzrouterDjangoReleaseBaseUrl=https://api.tu-dominio.com/`.
 
+### Prueba de integración
+
 Prueba el flujo con `python manage.py test dashboard.test_api`; inicia sesión
 con una cuenta activa del panel, envía un reporte desde la app y confirma que
 aparece en `/websockets/` y en Django Admin.
+
+### Elementos visuales del panel
 
 Las minigráficas KPI y la gráfica de actividad se actualizan visualmente con
 datos simulados; no representan una conexión a telemetría en vivo.
