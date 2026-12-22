@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/drawer_home"
+            android:icon="@drawable/ic_nav_home"
+            android:title="@string/navigation_home" />
+        <item
+            android:id="@+id/drawer_map"
+            android:icon="@drawable/ic_nav_map"
+            android:title="@string/navigation_map" />
+        <item
+            android:id="@+id/drawer_operations"
+            android:icon="@drawable/ic_nav_truck"
+            android:title="@string/navigation_operations" />
+        <item
+            android:id="@+id/drawer_reports"
+            android:icon="@drawable/ic_reports"
+            android:title="@string/navigation_reports" />
+        <item
+            android:id="@+id/drawer_chat"
+            android:icon="@drawable/ic_nav_chat"
+            android:title="@string/navigation_chat" />
+        <item
+            android:id="@+id/drawer_profile"
+            android:icon="@drawable/ic_nav_profile"
+            android:title="@string/navigation_profile" />
+        <item
+            android:id="@+id/drawer_permissions"
+            android:icon="@drawable/ic_device_id"
+            android:title="@string/navigation_permissions" />
+        <item
+            android:id="@+id/drawer_support"
+            android:icon="@drawable/ic_support_headset"
+            android:title="@string/navigation_support" />
+    </group>
+</menu>

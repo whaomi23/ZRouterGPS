@@ -1,0 +1,904 @@
+<section
+  id="telemetryDashboard"
+  class="tc-shell"
+  data-telemetry-dashboard
+>
+  <style>
+    .tc-shell {
+      --tc-bg: #080d20;
+      --tc-panel: #111a34;
+      --tc-panel-hi: #1b2949;
+      --tc-edge: rgba(149, 176, 255, .16);
+      --tc-muted: #9aa8c7;
+      --tc-text: #f4f7ff;
+      --tc-cyan: #62e8ff;
+      --tc-violet: #9a8bff;
+      --tc-green: #51e6ad;
+      color: var(--tc-text);
+      display: grid;
+      gap: 18px;
+      font: 500 13px/1.45 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .tc-shell *, .tc-shell *::before, .tc-shell *::after { box-sizing: border-box; }
+    .tc-defs { height: 0; overflow: hidden; position: absolute; width: 0; }
+    .tc-header, .tc-panel, .tc-kpi {
+      background: linear-gradient(145deg, rgba(23, 34, 65, .98), rgba(11, 17, 37, .98));
+      border: 1px solid var(--tc-edge);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, .28), inset 1px 1px 0 rgba(255, 255, 255, .055), inset -2px -3px 7px rgba(0, 0, 0, .26);
+    }
+    .tc-header {
+      align-items: center;
+      border-radius: 22px;
+      display: flex;
+      gap: 18px;
+      justify-content: space-between;
+      padding: 21px 24px;
+    }
+    .tc-heading { align-items: center; display: flex; gap: 15px; min-width: 0; }
+    .tc-heading-icon, .tc-kpi-icon, .tc-small-icon {
+      align-items: center;
+      background: linear-gradient(145deg, #253761, #111b37);
+      border: 1px solid rgba(168, 193, 255, .2);
+      box-shadow: 0 5px 0 -1px #4c1d95, 4px 8px 12px rgba(0, 0, 0, .42), inset 2px 2px 4px rgba(255, 255, 255, .12), inset -3px -3px 5px rgba(0, 0, 0, .36);
+      color: var(--tc-cyan);
+      display: inline-flex;
+      flex: 0 0 auto;
+      justify-content: center;
+    }
+    .tc-heading-icon, .tc-kpi-icon, .tc-small-icon {
+      transform: perspective(400px) rotateX(var(--mosaic-rotate-x, 0deg)) rotateY(var(--mosaic-rotate-y, 0deg)) translateZ(2px) scale(var(--mosaic-scale, 1));
+      transform-style: preserve-3d;
+      transition: transform .12s ease-out;
+      will-change: transform;
+    }
+    .tc-heading-icon { border-radius: 16px; height: 58px; width: 58px; }
+    .tc-heading-icon svg, .tc-heading-icon img { height: 32px; width: 32px; }
+    .tc-heading-icon img.tc-cdn-icon { height: 38px; width: 38px; }
+    .tc-title { font-size: clamp(18px, 2vw, 23px); font-weight: 850; letter-spacing: -.025em; margin: 0; }
+    .tc-subtitle { color: var(--tc-muted); font-size: 12px; margin: 4px 0 0; }
+    .tc-status {
+      align-items: center;
+      background: rgba(35, 185, 137, .12);
+      border: 1px solid rgba(80, 230, 173, .35);
+      border-radius: 999px;
+      color: #86f3c7;
+      display: inline-flex;
+      flex: 0 0 auto;
+      font-size: 11px;
+      font-weight: 800;
+      gap: 8px;
+      letter-spacing: .04em;
+      padding: 8px 12px;
+    }
+    .tc-status::before { background: currentColor; border-radius: 50%; box-shadow: 0 0 10px currentColor; content: ""; height: 7px; width: 7px; }
+    .tc-status.is-offline { background: rgba(255, 100, 130, .1); border-color: rgba(255, 115, 145, .3); color: #ff91a7; }
+    .tc-kpis { display: grid; gap: 13px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .tc-kpi {
+      align-items: center;
+      border-radius: 17px;
+      display: flex;
+      gap: 12px;
+      min-width: 0;
+      padding: 15px;
+    }
+    .tc-kpi-icon { border-radius: 13px; height: 50px; width: 50px; }
+    .tc-kpi-icon svg, .tc-kpi-icon img { filter: drop-shadow(0 2px 4px rgba(98, 232, 255, .25)); height: 22px; width: 22px; }
+    .tc-kpi-icon img.tc-cdn-icon { height: 34px; width: 34px; }
+    .tc-kpi-label { color: var(--tc-muted); font-size: 11px; }
+    .tc-kpi-value { color: #fff; font-size: clamp(17px, 2vw, 22px); font-weight: 850; letter-spacing: -.02em; margin-top: 3px; white-space: nowrap; }
+    .tc-cyan { color: var(--tc-cyan); }
+    .tc-violet { color: #c1b6ff; }
+    .tc-green { color: var(--tc-green); }
+    .tc-layout { align-items: start; display: grid; gap: 16px; grid-template-columns: minmax(0, 1.2fr) minmax(340px, .8fr); }
+    .tc-column { display: grid; gap: 16px; min-width: 0; }
+    .tc-panel { border-radius: 20px; min-width: 0; padding: 18px; }
+    .tc-panel-title { align-items: center; display: flex; font-size: 14px; font-weight: 850; gap: 9px; margin: 0 0 14px; }
+    .tc-small-icon { border-radius: 11px; height: 38px; width: 38px; }
+    .tc-small-icon svg, .tc-small-icon img { height: 17px; width: 17px; }
+    .tc-small-icon img.tc-cdn-icon { height: 27px; width: 27px; }
+    .tc-device-heading-icon { border-radius: 13px; height: 46px; width: 46px; }
+    .tc-device-heading-icon img.tc-cdn-icon { height: 35px; width: 35px; }
+    .tc-cdn-icon {
+      display: block;
+      filter: brightness(0) invert(1) drop-shadow(0 1px 0 rgba(147, 51, 234, .9)) drop-shadow(0 3px 0 rgba(37, 99, 235, .65)) drop-shadow(0 5px 5px rgba(0, 0, 0, .75)) !important;
+      object-fit: contain;
+      transform: perspective(300px) rotateX(calc(8deg + var(--eye-rotate-x, 0deg))) rotateY(calc(-6deg + var(--eye-rotate-y, 0deg))) translate3d(var(--eye-shift-x, 0px), var(--eye-shift-y, 0px), 4px) scale(var(--eye-scale, 1));
+      transition: filter .2s ease, transform .12s ease-out;
+    }
+    .tc-green-icon, .tc-device .tc-cdn-icon {
+      filter: brightness(0) saturate(100%) invert(72%) sepia(95%) saturate(746%) hue-rotate(106deg) brightness(99%) contrast(101%) drop-shadow(0 2px 0 rgba(0, 110, 75, .9)) drop-shadow(0 5px 5px rgba(0, 230, 160, .42)) !important;
+    }
+    .tc-blue-icon {
+      filter: brightness(0) saturate(100%) invert(54%) sepia(94%) saturate(2350%) hue-rotate(166deg) brightness(103%) contrast(104%) drop-shadow(0 2px 0 rgba(12, 65, 150, .9)) drop-shadow(0 5px 5px rgba(0, 168, 255, .42)) !important;
+    }
+    .tc-red-icon {
+      filter: brightness(0) saturate(100%) invert(25%) sepia(96%) saturate(7496%) hue-rotate(344deg) brightness(101%) contrast(104%) drop-shadow(0 2px 0 rgba(120, 20, 35, .9)) drop-shadow(0 5px 5px rgba(255, 55, 75, .42)) !important;
+    }
+    .tc-yellow-icon, .tc-device .tc-yellow-icon {
+      filter: brightness(0) saturate(100%) invert(72%) sepia(91%) saturate(1322%) hue-rotate(359deg) brightness(103%) contrast(103%) drop-shadow(0 2px 0 rgba(130, 77, 0, .9)) drop-shadow(0 5px 5px rgba(245, 158, 11, .42)) !important;
+    }
+    .tc-device-list { display: grid; gap: 12px; }
+    .tc-device {
+      background: linear-gradient(145deg, rgba(22, 33, 63, .94), rgba(9, 15, 33, .98));
+      border: 1px solid rgba(130, 165, 255, .16);
+      border-radius: 16px;
+      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .045), 0 9px 22px rgba(0, 0, 0, .2);
+      padding: 16px;
+    }
+    .tc-device-head { align-items: center; display: flex; gap: 12px; justify-content: space-between; }
+    .tc-device-user { font-size: 14px; font-weight: 850; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tc-device-id { color: #7888ac; font: 10px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tc-online { background: rgba(43, 189, 142, .12); border: 1px solid rgba(72, 222, 169, .27); border-radius: 999px; color: #76efbd; font-size: 9px; font-weight: 850; letter-spacing: .08em; padding: 6px 9px; white-space: nowrap; }
+    .tc-online.is-offline { background: rgba(255, 107, 138, .1); border-color: rgba(255, 107, 138, .24); color: #ff9aaf; }
+    .tc-sensors { display: grid; gap: 9px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 15px; }
+    .tc-sensor {
+      align-items: center;
+      background: linear-gradient(145deg, rgba(30, 45, 80, .72), rgba(15, 23, 46, .84));
+      border: 1px solid rgba(138, 164, 222, .1);
+      border-radius: 12px;
+      display: flex;
+      gap: 9px;
+      min-height: 58px;
+      padding: 9px 10px;
+    }
+    .tc-sensor .tc-small-icon { height: 38px; width: 38px; }
+    .tc-sensor-label { color: var(--tc-muted); font-size: 10px; }
+    .tc-sensor-value { color: #f3f6ff; font-size: 13px; font-weight: 800; margin-top: 2px; }
+    .tc-sensor-value.tc-cyan { color: var(--tc-cyan); }
+    .tc-sensor-value.tc-green { color: var(--tc-green); }
+    .tc-sensor-value.tc-violet { color: #c1b6ff; }
+    .tc-device-foot { border-top: 1px solid rgba(153, 174, 226, .11); color: #a9b5d0; font-size: 10px; margin-top: 13px; padding-top: 11px; }
+    .tc-feed { display: grid; gap: 8px; max-height: 280px; overflow: auto; }
+    .tc-feed-row { align-items: center; background: rgba(8, 14, 32, .55); border: 1px solid rgba(141, 163, 218, .1); border-radius: 11px; display: flex; gap: 12px; justify-content: space-between; padding: 10px 11px; }
+    .tc-feed-main { min-width: 0; }
+    .tc-feed-title { color: #f3f6ff; font-size: 11px; font-weight: 750; }
+    .tc-feed-sub { color: var(--tc-muted); font-size: 10px; margin-top: 3px; }
+    .tc-feed-distance { color: #c1b6ff; font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap; }
+    .tc-empty { color: var(--tc-muted); font-size: 11px; padding: 22px 8px; text-align: center; }
+    .tc-gauge-panel { overflow: hidden; padding-bottom: 12px; }
+    .tc-gauge-wrap { align-items: center; display: flex; flex-direction: column; padding: 1px 0 8px; }
+    .tc-gauge-display { max-width: 300px; position: relative; width: 100%; }
+    .tc-gauge { display: block; filter: drop-shadow(0 12px 12px rgba(0, 0, 0, .25)); overflow: visible; width: 100%; }
+    .tc-gauge-bezel { fill: none; stroke: url(#tcSpeedArc); stroke-linecap: round; stroke-width: 9; filter: drop-shadow(0 0 5px rgba(58, 149, 255, .65)); }
+    .tc-gauge-inner { fill: none; stroke: rgba(160, 191, 244, .45); stroke-width: 2; }
+    .tc-gauge-face { fill: url(#tcFace); stroke: rgba(83, 109, 167, .3); }
+    .tc-gauge-tick { stroke: #7185ad; stroke-linecap: round; stroke-width: 1.3; }
+    .tc-gauge-tick.major { stroke: #d7e2ff; stroke-width: 2; }
+    .tc-gauge-label { fill: #9baaca; font: 8px ui-monospace, monospace; text-anchor: middle; dominant-baseline: middle; }
+    .tc-gauge-needle { filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .9)); transition: transform .75s cubic-bezier(.2,.8,.2,1); }
+    .tc-gauge-needle line { stroke: #ff637e; stroke-linecap: round; stroke-width: 3.2; }
+    .tc-gauge-needle circle { fill: url(#tcNeedleCap); stroke: #ffb1be; stroke-width: 1; }
+    .tc-gauge-digital { align-items: center; color: #ff3b48; display: flex; flex-direction: column; font: 900 clamp(32px, 7vw, 46px)/.95 ui-monospace, SFMono-Regular, Menlo, monospace; left: 50%; letter-spacing: -.06em; position: absolute; text-shadow: 0 0 8px rgba(255, 35, 57, .6), 0 0 18px rgba(255, 35, 57, .32); top: 61%; transform: translate(-50%, -50%); z-index: 1; }
+    .tc-gauge-digital small { color: #dbe8ff; font: 700 9px/1 ui-sans-serif, system-ui, sans-serif; letter-spacing: .18em; margin-bottom: 4px; }
+    .tc-gauge-caption { color: var(--tc-muted); font-size: 10px; margin-top: 8px; }
+    .tc-chart-grid { display: grid; gap: 9px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tc-chart {
+      background: linear-gradient(145deg, rgba(24, 37, 69, .85), rgba(10, 16, 34, .94));
+      border: 1px solid rgba(143, 166, 227, .13);
+      border-radius: 14px;
+      min-width: 0;
+      padding: 10px 7px 9px;
+      text-align: center;
+    }
+    .tc-chart-title { align-items: center; color: #dbe4fb; display: flex; font-size: 10px; font-weight: 800; gap: 5px; justify-content: center; white-space: nowrap; }
+    .tc-chart-title svg, .tc-chart-title img { color: var(--tc-cyan); height: 14px; width: 14px; }
+    .tc-chart-title img.tc-cdn-icon { height: 22px; width: 22px; }
+    .tc-pie { display: block; height: 87px; margin: 5px auto 0; max-width: 100%; overflow: visible; width: 112px; }
+    .tc-pie-segment { cursor: help; transition: filter .2s ease; }
+    .tc-pie-segment:hover { filter: brightness(1.3) drop-shadow(0 0 4px rgba(110, 211, 255, .45)); }
+    .tc-chart-value { color: #fff; font-size: 14px; font-weight: 850; margin-top: -1px; }
+    .tc-chart-hint { color: #8392b4; font-size: 9px; margin-top: 2px; }
+    .tc-report-list { display: grid; gap: 8px; }
+    .tc-report-link { color: var(--tc-cyan); display: inline-block; font-size: 11px; margin-top: 13px; text-decoration: none; }
+    .tc-report-link:hover { color: #b1f5ff; text-decoration: underline; }
+    .tc-header, .tc-kpi, .tc-panel, .tc-device, .tc-chart {
+      position: relative;
+      border-color: rgba(109, 40, 217, .72);
+      background: linear-gradient(145deg, #120B2E 0%, #080817 100%);
+      box-shadow:
+        0 6px 0 -1px #6D28D9,
+        0 9px 14px -9px rgba(0, 0, 0, .82),
+        inset 0 -4px 0 rgba(109, 40, 217, .82),
+        inset 0 1px 0 rgba(147, 51, 234, .2);
+      transition: border-color .22s ease, box-shadow .22s ease;
+    }
+    .tc-header::before, .tc-kpi::before, .tc-panel::before, .tc-device::before, .tc-chart::before {
+      background: #00E5FF;
+      border-radius: 0 3px 3px 0;
+      content: "";
+      inset: 14px auto 14px 0;
+      pointer-events: none;
+      position: absolute;
+      width: 3px;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .tc-header:hover, .tc-kpi:hover, .tc-panel:hover, .tc-device:hover, .tc-chart:hover {
+        border-color: #00A8FF;
+        box-shadow:
+          0 7px 0 -1px #2563EB,
+          0 0 22px -8px rgba(0, 168, 255, .72),
+          0 11px 16px -10px rgba(0, 0, 0, .86),
+          inset 0 -4px 0 rgba(0, 168, 255, .72),
+          inset 0 1px 0 rgba(0, 229, 255, .2);
+      }
+    }
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .tc-header, .tc-kpi, .tc-panel, .tc-device, .tc-chart {
+        transform: perspective(1200px) rotateX(var(--card-rotate-x, 0deg)) rotateY(var(--card-rotate-y, 0deg)) translateZ(var(--card-depth, 0px));
+        transform-style: preserve-3d;
+        transition: transform .14s ease-out, border-color .22s ease, box-shadow .22s ease;
+        will-change: transform;
+      }
+      .tc-header:hover, .tc-kpi:hover, .tc-panel:hover, .tc-device:hover, .tc-chart:hover {
+        --card-depth: 4px;
+      }
+      .tc-heading-icon:hover .tc-cdn-icon,
+      .tc-kpi-icon:hover .tc-cdn-icon,
+      .tc-small-icon:hover .tc-cdn-icon,
+      .tc-chart-title:hover .tc-cdn-icon {
+        --eye-scale: 1.12;
+      }
+      .tc-heading-icon:hover, .tc-kpi-icon:hover, .tc-small-icon:hover {
+        --mosaic-scale: 1.06;
+      }
+    }
+    @media (max-width: 980px) {
+      .tc-layout { grid-template-columns: minmax(0, 1fr); }
+      .tc-visual-column { grid-row: 1; }
+      .tc-chart-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .tc-header { align-items: flex-start; flex-direction: column; padding: 17px; }
+      .tc-status { margin-left: 64px; }
+      .tc-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tc-kpi { padding: 11px; }
+      .tc-kpi-icon { height: 44px; width: 44px; }
+      .tc-kpi-icon img.tc-cdn-icon { height: 31px; width: 31px; }
+      .tc-panel { padding: 14px; }
+      .tc-sensors { gap: 7px; }
+      .tc-chart-grid { gap: 6px; }
+      .tc-chart { padding-inline: 3px; }
+    }
+    @media (max-width: 390px) {
+      .tc-chart-title { font-size: 9px; }
+      .tc-pie { height: 72px; }
+      .tc-sensor { gap: 6px; padding: 8px 6px; }
+    }
+  </style>
+
+  <svg class="tc-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="tcIconFill" x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0" stop-color="#b9f8ff"/><stop offset=".48" stop-color="#62e8ff"/><stop offset="1" stop-color="#708aff"/>
+      </linearGradient>
+      <linearGradient id="tcBezel" x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0" stop-color="#b5c5e1"/><stop offset=".2" stop-color="#536687"/><stop offset=".48" stop-color="#17243e"/><stop offset=".72" stop-color="#8393ad"/><stop offset="1" stop-color="#263653"/>
+      </linearGradient>
+      <linearGradient id="tcSpeedArc" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#197bff"/><stop offset=".5" stop-color="#59dcff"/><stop offset=".76" stop-color="#ffb238"/><stop offset="1" stop-color="#ff3445"/>
+      </linearGradient>
+      <linearGradient id="tcFace" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stop-color="#121e37"/><stop offset="1" stop-color="#070d1d"/>
+      </linearGradient>
+      <radialGradient id="tcNeedleCap">
+        <stop offset="0" stop-color="#fff"/><stop offset=".42" stop-color="#ff889c"/><stop offset="1" stop-color="#b83154"/>
+      </radialGradient>
+      <symbol id="tcIconChart" viewBox="0 0 24 24">
+        <path d="M12 3v9h9A9 9 0 1 1 12 3Z" fill="url(#tcIconFill)" opacity=".8"/>
+        <path d="M15 3a7 7 0 0 1 6 6h-6z" fill="#a99bff"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="tc-header">
+    <div class="tc-heading">
+      <span class="tc-heading-icon">
+        <img class="tc-cdn-icon" src="https://cdn.jsdelivr.net/npm/@thesvg/ui/dist/svg/server/depth.svg" width="24" height="24" alt="" aria-hidden="true">
+      </span>
+      <div>
+        <h1 class="tc-title">Telemetría en vivo</h1>
+        <p class="tc-subtitle">Android envía por Socket.IO cada 5 s · ubicación, velocidad, distancia GPS, clima, humedad y batería</p>
+      </div>
+    </div>
+    <span id="telemetryConnectionStatus" class="tc-status">Conectando WSS…</span>
+  </header>
+
+  <div class="tc-kpis" aria-label="Indicadores de telemetría">
+    <article class="tc-kpi">
+      <span class="tc-kpi-icon"><img class="tc-cdn-icon tc-green-icon" src="https://cdn.jsdelivr.net/npm/@thesvg/ui/dist/svg/sensor-node/depth.svg" width="24" height="24" alt="" aria-hidden="true"></span>
+      <div><div class="tc-kpi-label">Dispositivos recibidos</div><div id="telemetryDeviceCount" class="tc-kpi-value">0</div></div>
+    </article>
+    <article class="tc-kpi">
+      <span class="tc-kpi-icon tc-green"><img class="tc-cdn-icon tc-blue-icon" src="https://cdn.jsdelivr.net/npm/@thesvg/ui/dist/svg/cloud/glass-outline.svg" width="24" height="24" alt="" aria-hidden="true"></span>
+      <div><div class="tc-kpi-label">En línea</div><div id="telemetryOnlineCount" class="tc-kpi-value tc-green">0</div></div>
+    </article>
+    <article class="tc-kpi">
+      <span class="tc-kpi-icon"><img class="tc-cdn-icon tc-yellow-icon" src="https://cdn.jsdelivr.net/npm/@thesvg/ui/dist/svg/gauge/depth.svg" width="24" height="24" alt="" aria-hidden="true"></span>
+      <div><div class="tc-kpi-label">Última velocidad</div><div id="telemetryLatestSpeed" class="tc-kpi-value tc-cyan">0.0 km/h</div></div>
+    </article>
+    <article class="tc-kpi">
+      <span class="tc-kpi-icon tc-violet"><img class="tc-cdn-icon tc-red-icon" src="https://cdn.jsdelivr.net/npm/@thesvg/ui/dist/svg/map-pin/depth.svg" width="24" height="24" alt="" aria-hidden="true"></span>
+      <div><div class="tc-kpi-label">Distancia GPS acumulada</div><div id="telemetryLatestDistance" class="tc-kpi-value tc-violet">0.00 km</div></div>
+    </article>
+  </div>
+
+  <div class="tc-layout">
+    <div class="tc-column">
+      <section class="tc-panel">
+        <h2 class="tc-panel-title">
+          <span class="tc-small-icon tc-device-heading-icon"><img class="tc-cdn-icon tc-green-icon" src="https://cdn.jsdelivr.net/npm/@thesvg/ui/dist/svg/sensor-node/depth.svg" width="24" height="24" alt="" aria-hidden="true"></span>
+          Dispositivo conectado
+        </h2>
+        <div id="telemetryDeviceList" class="tc-device-list">
+          <p id="telemetryDeviceEmptyState" class="tc-empty">Esperando telemetría en vivo de un dispositivo.</p>
+        </div>
+      </section>
+
+      <section class="tc-panel">
+        <h2 class="tc-panel-title"><span class="tc-small-icon"><img class="tc-cdn-icon" src="https://cdn.jsdelivr.net/npm/@thesvg/ui/dist/svg/event-stream/depth.svg" width="24" height="24" alt="" aria-hidden="true"></span>Eventos recientes</h2>
+        <div id="recentFeedList" class="tc-feed">
+          <p id="telemetryFeedEmptyState" class="tc-empty">Los puntos GPS aparecerán al conectar un dispositivo.</p>
+        </div>
+      </section>
+    </div>
+
+    <aside class="tc-column tc-visual-column">
+      <section class="tc-panel tc-gauge-panel">
+        <h2 class="tc-panel-title"><span class="tc-small-icon"><img class="tc-cdn-icon tc-yellow-icon" src="https://cdn.jsdelivr.net/npm/@thesvg/ui/dist/svg/gauge/depth.svg" width="24" height="24" alt="" aria-hidden="true"></span>Velocímetro en vivo</h2>
+        <div class="tc-gauge-wrap">
+          <div class="tc-gauge-display">
+            <svg class="tc-gauge" viewBox="0 0 200 200" role="img" aria-label="Velocímetro de cero a doscientos veinte kilómetros por hora">
+              <path class="tc-gauge-face" d="M43.43 172.57 A80 80 0 1 1 156.57 172.57 L100 116 Z"></path>
+              <path class="tc-gauge-inner" d="M37.77 178.23 A88 88 0 1 1 162.23 178.23"></path>
+              <path class="tc-gauge-bezel" d="M32.12 183.88 A96 96 0 1 1 167.88 183.88"></path>
+              <g id="tcGaugeScale"></g>
+              <g id="tcGaugeNeedle" class="tc-gauge-needle" transform="rotate(225 100 116)">
+                <line x1="100" y1="116" x2="100" y2="52"></line>
+                <circle cx="100" cy="116" r="6"></circle>
+              </g>
+            </svg>
+            <div id="tcDigitalSpeed" class="tc-gauge-digital"><small>KM/H</small><span>0.0</span></div>
+          </div>
+          <div class="tc-gauge-caption">GPS en vivo · escala 0–220 km/h</div>
+        </div>
+      </section>
+
+      <section class="tc-panel">
+        <h2 class="tc-panel-title"><span class="tc-small-icon"><svg aria-hidden="true"><use href="#tcIconChart"></use></svg></span>Sensores y distribución</h2>
+        <div class="tc-chart-grid">
+          <article class="tc-chart" data-chart="battery">
+            <div class="tc-chart-title"><img class="tc-cdn-icon" src="https://cdn.jsdelivr.net/npm/@thesvg/ui/dist/svg/battery/glass-outline.svg" width="24" height="24" alt="" aria-hidden="true">Batería</div>
+            <svg id="tcBatteryPie" class="tc-pie" viewBox="0 0 120 105" role="img" aria-label="Batería del dispositivo: sin señal"></svg>
+            <div id="tcBatteryValue" class="tc-chart-value">0%</div>
+            <div class="tc-chart-hint">Teléfono</div>
+          </article>
+          <article class="tc-chart" data-chart="humidity">
+            <div class="tc-chart-title"><img class="tc-cdn-icon" src="https://cdn.jsdelivr.net/npm/@thesvg/ui/dist/svg/droplets/depth.svg" width="24" height="24" alt="" aria-hidden="true">Humedad</div>
+            <svg id="tcHumidityPie" class="tc-pie" viewBox="0 0 120 105" role="img" aria-label="Humedad ambiental: sin señal"></svg>
+            <div id="tcHumidityValue" class="tc-chart-value">0%</div>
+            <div class="tc-chart-hint">Ambiente</div>
+          </article>
+          <article class="tc-chart" data-chart="distribution">
+            <div class="tc-chart-title"><svg aria-hidden="true"><use href="#tcIconChart"></use></svg>Distribución</div>
+            <svg id="tcDistributionPie" class="tc-pie" viewBox="0 0 120 105" role="img" aria-label="Distribución de telemetría"></svg>
+            <div class="tc-chart-value">GPS · clima · equipo</div>
+            <div class="tc-chart-hint">Campos recibidos</div>
+          </article>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <section class="tc-panel">
+    <h2 class="tc-panel-title"><span class="tc-small-icon"><img class="tc-cdn-icon" src="https://cdn.jsdelivr.net/npm/@thesvg/ui/dist/svg/event-stream/depth.svg" width="24" height="24" alt="" aria-hidden="true"></span>Reportes enviados por la API Android</h2>
+    <div class="tc-report-list">
+      {% for report in zrouter_reports %}
+        <div class="tc-feed-row">
+          <div class="tc-feed-main">
+            <div class="tc-feed-title">{{ report.user.get_username }}{% if report.status %} · {{ report.status }}{% endif %}</div>
+            <div class="tc-feed-sub">
+              {% if report.latitude != None and report.longitude != None %}{{ report.latitude|floatformat:5 }}, {{ report.longitude|floatformat:5 }}{% else %}Sin coordenadas{% endif %}
+              · {{ report.recorded_at|date:"d/m/Y H:i:s" }}
+            </div>
+          </div>
+          <span class="tc-feed-distance">{% if report.speed_kmh != None %}{{ report.speed_kmh|floatformat:1 }} km/h{% else %}—{% endif %}</span>
+        </div>
+      {% empty %}
+        <p class="tc-empty">Todavía no hay reportes enviados mediante la API.</p>
+      {% endfor %}
+    </div>
+    <a class="tc-report-link" href="/admin/dashboard/zrouterreport/">Gestionar reportes en Django Admin</a>
+  </section>
+
+  <script>
+    (() => {
+      const root = document.getElementById("telemetryDashboard");
+      if (!root || root.dataset.initialized === "true") return;
+      root.dataset.initialized = "true";
+
+      const status = root.querySelector("#telemetryConnectionStatus");
+      const deviceList = root.querySelector("#telemetryDeviceList");
+      const feed = root.querySelector("#recentFeedList");
+      const seenEvents = new Set(
+        Array.from(feed.querySelectorAll("[data-telemetry-event-id]"))
+          .map((item) => item.dataset.telemetryEventId)
+          .filter(Boolean)
+      );
+      const svgNamespace = "http://www.w3.org/2000/svg";
+      const socketUrl = `${location.protocol === "https:" ? "wss:" : "ws:"}//${location.host}/ws/dashboard/telemetry/`;
+      let socket;
+      let reconnectTimer;
+      let pageClosing = false;
+
+      if (window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
+        const iconContainerSelector = ".tc-heading-icon, .tc-kpi-icon, .tc-small-icon, .tc-chart-title";
+        const cardSelector = ".tc-header, .tc-kpi, .tc-panel, .tc-device, .tc-chart";
+        let activeIconContainer = null;
+        let activeIcon = null;
+        let activeCard = null;
+
+        function resetIconTracking() {
+          if (activeIcon) {
+            activeIcon.style.removeProperty("--eye-rotate-x");
+            activeIcon.style.removeProperty("--eye-rotate-y");
+            activeIcon.style.removeProperty("--eye-shift-x");
+            activeIcon.style.removeProperty("--eye-shift-y");
+          }
+          if (activeIconContainer) {
+            activeIconContainer.style.removeProperty("--mosaic-rotate-x");
+            activeIconContainer.style.removeProperty("--mosaic-rotate-y");
+          }
+          activeIconContainer = null;
+          activeIcon = null;
+        }
+
+        function resetCardTracking() {
+          if (!activeCard) return;
+          activeCard.style.removeProperty("--card-rotate-x");
+          activeCard.style.removeProperty("--card-rotate-y");
+          activeCard = null;
+        }
+
+        root.addEventListener("pointermove", (event) => {
+          const target = event.target instanceof Element ? event.target : null;
+          const card = target?.closest(cardSelector);
+          if (card && root.contains(card)) {
+            if (card !== activeCard) {
+              resetCardTracking();
+              activeCard = card;
+            }
+            const cardBounds = card.getBoundingClientRect();
+            if (cardBounds.width && cardBounds.height) {
+              const cardX = Math.max(-1, Math.min(1, ((event.clientX - cardBounds.left) / cardBounds.width) * 2 - 1));
+              const cardY = Math.max(-1, Math.min(1, ((event.clientY - cardBounds.top) / cardBounds.height) * 2 - 1));
+              card.style.setProperty("--card-rotate-x", `${-cardY * 5}deg`);
+              card.style.setProperty("--card-rotate-y", `${cardX * 6}deg`);
+            }
+          } else {
+            resetCardTracking();
+          }
+
+          const container = target?.closest(iconContainerSelector);
+          const icon = container?.querySelector(".tc-cdn-icon");
+          if (!container || !icon) {
+            resetIconTracking();
+            return;
+          }
+
+          if (container !== activeIconContainer) {
+            resetIconTracking();
+            activeIconContainer = container;
+            activeIcon = icon;
+          }
+
+          const bounds = container.getBoundingClientRect();
+          if (!bounds.width || !bounds.height) return;
+          const x = Math.max(-1, Math.min(1, ((event.clientX - bounds.left) / bounds.width) * 2 - 1));
+          const y = Math.max(-1, Math.min(1, ((event.clientY - bounds.top) / bounds.height) * 2 - 1));
+          icon.style.setProperty("--eye-rotate-x", `${-y * 12}deg`);
+          icon.style.setProperty("--eye-rotate-y", `${x * 16}deg`);
+          icon.style.setProperty("--eye-shift-x", `${x * 2}px`);
+          icon.style.setProperty("--eye-shift-y", `${y * 2}px`);
+          if (container.matches(".tc-heading-icon, .tc-kpi-icon, .tc-small-icon")) {
+            container.style.setProperty("--mosaic-rotate-x", `${-y * 12}deg`);
+            container.style.setProperty("--mosaic-rotate-y", `${x * 14}deg`);
+          }
+        }, { passive: true });
+
+        root.addEventListener("pointerout", (event) => {
+          const target = event.target instanceof Element ? event.target : null;
+          const container = target?.closest(iconContainerSelector);
+          if (container && container === activeIconContainer && !container.contains(event.relatedTarget)) {
+            resetIconTracking();
+          }
+          const card = target?.closest(cardSelector);
+          if (card && card === activeCard && !card.contains(event.relatedTarget)) {
+            resetCardTracking();
+          }
+        });
+      }
+
+      function setStatus(message, online) {
+        status.textContent = message;
+        status.classList.toggle("is-offline", !online);
+      }
+
+      function number(value, digits = 1) {
+        if (value == null || value === "") return null;
+        const parsed = Number(value);
+        return Number.isFinite(parsed) ? parsed : null;
+      }
+
+      function formatted(value, digits = 1) {
+        const parsed = number(value);
+        return parsed == null ? "—" : parsed.toFixed(digits);
+      }
+
+      function setText(element, selector, text) {
+        const node = element.querySelector(selector);
+        if (node) node.textContent = text;
+      }
+
+      function svgElement(tag, attributes = {}) {
+        const element = document.createElementNS(svgNamespace, tag);
+        for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+        return element;
+      }
+
+      function buildGauge() {
+        const scale = root.querySelector("#tcGaugeScale");
+        for (let value = 0; value <= 220; value += 10) {
+          const angle = (135 + value / 220 * 270) * Math.PI / 180;
+          const major = value % 20 === 0;
+          const outer = 78;
+          const inner = major ? 66 : 72;
+          const x1 = 100 + Math.cos(angle) * outer;
+          const y1 = 116 + Math.sin(angle) * outer;
+          const x2 = 100 + Math.cos(angle) * inner;
+          const y2 = 116 + Math.sin(angle) * inner;
+          scale.appendChild(svgElement("line", {
+            x1, y1, x2, y2,
+            class: `tc-gauge-tick${major ? " major" : ""}`,
+          }));
+          if (major) {
+            const labelRadius = 56;
+            const label = svgElement("text", {
+              x: 100 + Math.cos(angle) * labelRadius,
+              y: 116 + Math.sin(angle) * labelRadius,
+              class: "tc-gauge-label",
+            });
+            label.textContent = String(value);
+            scale.appendChild(label);
+          }
+        }
+      }
+
+      function renderSpeed(speedKmh) {
+        const speed = number(speedKmh);
+        const safeSpeed = speed == null ? 0 : Math.max(0, Math.min(220, speed));
+        root.querySelector("#tcGaugeNeedle").setAttribute(
+          "transform",
+          `rotate(${225 + safeSpeed / 220 * 270} 100 116)`
+        );
+        setText(root, "#tcDigitalSpeed span", speed == null ? "—" : speed.toFixed(1));
+        root.querySelector("#telemetryLatestSpeed").textContent =
+          `${speed == null ? "—" : speed.toFixed(1)} km/h`;
+      }
+
+      function piePath(startAngle, endAngle, centerY) {
+        const cx = 60;
+        const cy = centerY;
+        const rx = 34;
+        const ry = 23;
+        const start = startAngle * Math.PI / 180;
+        const end = endAngle * Math.PI / 180;
+        const x1 = cx + Math.cos(start) * rx;
+        const y1 = cy + Math.sin(start) * ry;
+        const x2 = cx + Math.cos(end) * rx;
+        const y2 = cy + Math.sin(end) * ry;
+        const largeArc = endAngle - startAngle > 180 ? 1 : 0;
+        return `M ${cx} ${cy} L ${x1} ${y1} A ${rx} ${ry} 0 ${largeArc} 1 ${x2} ${y2} Z`;
+      }
+
+      function renderPie(svgId, parts, label) {
+        const svg = root.querySelector(`#${svgId}`);
+        svg.replaceChildren();
+        const total = parts.reduce((sum, part) => sum + part.value, 0) || 1;
+        const sideParts = parts.length === 1 && parts[0].value >= total
+          ? [{ ...parts[0], value: total }]
+          : parts;
+        let angle = -90;
+        for (const part of sideParts) {
+          const portion = part.value / total;
+          const nextAngle = angle + portion * 360;
+          const side = svgElement(
+            portion >= .999 ? "ellipse" : "path",
+            portion >= .999
+              ? { cx: 60, cy: 55, rx: 34, ry: 23, fill: part.side }
+              : { d: piePath(angle, nextAngle, 55), fill: part.side }
+          );
+          svg.appendChild(side);
+          angle = nextAngle;
+        }
+        angle = -90;
+        for (const part of parts) {
+          const portion = part.value / total;
+          const nextAngle = angle + portion * 360;
+          const top = svgElement(
+            portion >= .999 ? "ellipse" : "path",
+            portion >= .999
+              ? { cx: 60, cy: 46, rx: 34, ry: 23, fill: part.color, class: "tc-pie-segment" }
+              : { d: piePath(angle, nextAngle, 46), fill: part.color, class: "tc-pie-segment" }
+          );
+          const title = svgElement("title");
+          title.textContent = `${part.name}: ${Math.round(portion * 100)}%`;
+          top.appendChild(title);
+          svg.appendChild(top);
+          angle = nextAngle;
+        }
+        svg.setAttribute("aria-label", label);
+      }
+
+      function renderUnavailablePie(svgId, label) {
+        const svg = root.querySelector(`#${svgId}`);
+        svg.replaceChildren();
+        svg.appendChild(svgElement("ellipse", {
+          cx: 60, cy: 55, rx: 34, ry: 23, fill: "#17233b",
+        }));
+        const top = svgElement("ellipse", {
+          cx: 60, cy: 46, rx: 34, ry: 23, fill: "#273857", class: "tc-pie-segment",
+        });
+        const title = svgElement("title");
+        title.textContent = label;
+        top.appendChild(title);
+        svg.appendChild(top);
+        svg.setAttribute("aria-label", label);
+      }
+
+      function updateCharts(device, online = true) {
+        if (!online) {
+          root.querySelector("#tcBatteryValue").textContent = "0%";
+          root.querySelector("#tcHumidityValue").textContent = "0%";
+          renderUnavailablePie("tcBatteryPie", "Batería sin señal: 0 por ciento");
+          renderUnavailablePie("tcHumidityPie", "Humedad sin señal: 0 por ciento");
+          return;
+        }
+
+        const battery = number(device.phoneBatteryPercent);
+        const humidity = number(device.humidityPercent);
+        if (battery == null) {
+          root.querySelector("#tcBatteryValue").textContent = "—";
+          renderUnavailablePie("tcBatteryPie", "Batería: sin dato");
+        } else {
+          const safe = Math.max(0, Math.min(100, battery));
+          root.querySelector("#tcBatteryValue").textContent = `${Math.round(safe)}%`;
+          renderPie("tcBatteryPie", [
+            { name: "Batería", value: safe, color: "#52e3a8", side: "#1d916e" },
+            { name: "Restante", value: 100 - safe, color: "#273857", side: "#17233b" },
+          ], `Batería del dispositivo: ${Math.round(safe)} por ciento`);
+        }
+        if (humidity == null) {
+          root.querySelector("#tcHumidityValue").textContent = "—";
+          renderUnavailablePie("tcHumidityPie", "Humedad: sin dato");
+        } else {
+          const safe = Math.max(0, Math.min(100, humidity));
+          root.querySelector("#tcHumidityValue").textContent = `${Math.round(safe)}%`;
+          renderPie("tcHumidityPie", [
+            { name: "Humedad", value: safe, color: "#62e8ff", side: "#268baa" },
+            { name: "Restante", value: 100 - safe, color: "#273857", side: "#17233b" },
+          ], `Humedad ambiental: ${Math.round(safe)} por ciento`);
+        }
+      }
+
+      function createDeviceCard(device) {
+        const card = document.createElement("article");
+        card.className = "tc-device";
+        card.dataset.telemetryDeviceId = device.deviceId;
+        card.innerHTML = `
+          <div class="tc-device-head">
+            <div style="min-width:0"><div data-device-operator class="tc-device-user"></div><div data-device-id class="tc-device-id"></div></div>
+            <span data-device-online class="tc-online"></span>
+          </div>
+          <div class="tc-sensors">
+            <div class="tc-sensor"><span class="tc-small-icon"><img class="tc-cdn-icon tc-yellow-icon" src="https://cdn.jsdelivr.net/npm/@thesvg/ui/dist/svg/gauge/depth.svg" width="24" height="24" alt="" aria-hidden="true"></span><div><div class="tc-sensor-label">Velocidad</div><div data-device-speed class="tc-sensor-value tc-cyan"></div></div></div>
+            <div class="tc-sensor"><span class="tc-small-icon tc-violet"><img class="tc-cdn-icon tc-red-icon" src="https://cdn.jsdelivr.net/npm/@thesvg/ui/dist/svg/map-pin/depth.svg" width="24" height="24" alt="" aria-hidden="true"></span><div><div class="tc-sensor-label">Distancia GPS</div><div data-device-distance class="tc-sensor-value tc-violet"></div></div></div>
+            <div class="tc-sensor"><span class="tc-small-icon"><img class="tc-cdn-icon" src="https://cdn.jsdelivr.net/npm/@thesvg/ui/dist/svg/thermometer/depth.svg" width="24" height="24" alt="" aria-hidden="true"></span><div><div class="tc-sensor-label">Temperatura ambiental</div><div data-device-ambient class="tc-sensor-value"></div></div></div>
+            <div class="tc-sensor"><span class="tc-small-icon"><img class="tc-cdn-icon" src="https://cdn.jsdelivr.net/npm/@thesvg/ui/dist/svg/droplets/depth.svg" width="24" height="24" alt="" aria-hidden="true"></span><div><div class="tc-sensor-label">Humedad ambiental</div><div data-device-humidity class="tc-sensor-value"></div></div></div>
+            <div class="tc-sensor"><span class="tc-small-icon tc-green"><img class="tc-cdn-icon" src="https://cdn.jsdelivr.net/npm/@thesvg/ui/dist/svg/battery/glass-outline.svg" width="24" height="24" alt="" aria-hidden="true"></span><div><div class="tc-sensor-label">Batería del teléfono</div><div data-device-battery class="tc-sensor-value tc-green"></div></div></div>
+            <div class="tc-sensor"><span class="tc-small-icon"><img class="tc-cdn-icon" src="https://cdn.jsdelivr.net/npm/@thesvg/ui/dist/svg/wheel-odometry/depth.svg" width="24" height="24" alt="" aria-hidden="true"></span><div><div class="tc-sensor-label">Odómetro</div><div data-device-odometer class="tc-sensor-value"></div></div></div>
+          </div>
+          <div class="tc-device-foot"><span data-device-coordinates></span> · <span data-device-updated></span></div>`;
+        return card;
+      }
+
+      function updateDevice(device) {
+        if (!device || !device.deviceId) return;
+        let card = Array.from(deviceList.querySelectorAll("[data-telemetry-device-id]"))
+          .find((item) => item.dataset.telemetryDeviceId === device.deviceId);
+        if (!card) {
+          deviceList.querySelector("#telemetryDeviceEmptyState")?.remove();
+          card = createDeviceCard(device);
+          deviceList.prepend(card);
+        }
+
+        const operator = device.operatorId || device.deviceId;
+        const visibleDeviceId = device.deviceId.length > 25
+          ? `${device.deviceId.slice(0, 22)}...` : device.deviceId;
+        const receivedAtMs = Date.parse(device.receivedAt || "");
+        const online = typeof device.online === "boolean"
+          ? device.online
+          : Number.isFinite(receivedAtMs) && Date.now() - receivedAtMs >= 0
+            && Date.now() - receivedAtMs < 15000;
+        setText(card, "[data-device-operator]", operator);
+        setText(card, "[data-device-id]", `Dispositivo · ${visibleDeviceId}`);
+        setText(card, "[data-device-online]", online ? "EN LÍNEA" : "SIN SEÑAL");
+        card.querySelector("[data-device-online]")?.classList.toggle("is-offline", !online);
+        setText(card, "[data-device-speed]", `${formatted(online ? device.speedKmh : 0)} km/h`);
+        setText(card, "[data-device-distance]", `${formatted(online ? device.gpsDistanceKm : 0, 2)} km`);
+        setText(card, "[data-device-ambient]", !online
+          ? "0.0 °C" : device.ambientTemperatureC == null
+            ? "Sin dato" : `${formatted(device.ambientTemperatureC)} °C`);
+        setText(card, "[data-device-humidity]", !online
+          ? "0%" : device.humidityPercent == null
+            ? "Sin dato" : `${formatted(device.humidityPercent, 0)}%`);
+        setText(card, "[data-device-battery]", !online
+          ? "0%" : device.phoneBatteryPercent == null
+            ? "Sin dato" : `${formatted(device.phoneBatteryPercent, 0)}%`);
+        setText(card, "[data-device-odometer]", !online
+          ? "0.0 km" : device.odometerKm == null
+            ? "Sin odómetro" : `${formatted(device.odometerKm)} km`);
+        const hasCoordinates = number(device.latitude) != null && number(device.longitude) != null;
+        setText(card, "[data-device-coordinates]", !online
+          ? "Sin señal" : hasCoordinates
+          ? `${formatted(device.latitude, 5)}, ${formatted(device.longitude, 5)}`
+          : "Esperando ubicación");
+        const updated = card.querySelector("[data-device-updated]");
+        if (updated) {
+          updated.dataset.receivedAt = device.receivedAt || "";
+          const date = device.receivedAt ? new Date(device.receivedAt) : null;
+          const dateText = date && !Number.isNaN(date.getTime())
+            ? date.toLocaleString("es-MX") : "Sin datos";
+          updated.textContent = online ? dateText : `Última señal · ${dateText}`;
+        }
+        renderSpeed(online ? device.speedKmh : 0);
+        root.querySelector("#telemetryLatestDistance").textContent =
+          `${formatted(online ? device.gpsDistanceKm : 0, 2)} km`;
+        updateCharts(device, online);
+        refreshCounts();
+      }
+
+      function refreshCounts() {
+        const cards = Array.from(deviceList.querySelectorAll("[data-telemetry-device-id]"));
+        const online = cards.filter((card) =>
+          !card.querySelector("[data-device-online]")?.classList.contains("is-offline")
+        ).length;
+        root.querySelector("#telemetryDeviceCount").textContent = String(cards.length);
+        root.querySelector("#telemetryOnlineCount").textContent = String(online);
+      }
+
+      function addFeedItem(point, device) {
+        if (!point || !device || (point.eventId && seenEvents.has(point.eventId))) return;
+        if (point.eventId) seenEvents.add(point.eventId);
+        root.querySelector("#telemetryFeedEmptyState")?.remove();
+        const row = document.createElement("div");
+        row.className = "tc-feed-row";
+        row.dataset.telemetryDeviceId = device.deviceId;
+        if (point.eventId) row.dataset.telemetryEventId = point.eventId;
+        const main = document.createElement("div");
+        main.className = "tc-feed-main";
+        const title = document.createElement("div");
+        title.className = "tc-feed-title";
+        title.textContent = `${device.operatorId || device.deviceId} · ${formatted(point.speedKmh)} km/h`;
+        const subtitle = document.createElement("div");
+        subtitle.className = "tc-feed-sub";
+        const date = new Date(point.recordedAt);
+        subtitle.textContent = `${formatted(point.latitude, 5)}, ${formatted(point.longitude, 5)} · ${Number.isNaN(date.getTime()) ? "Fecha desconocida" : date.toLocaleString("es-MX")}`;
+        const distance = document.createElement("span");
+        distance.className = "tc-feed-distance";
+        distance.textContent = `${formatted(point.gpsDistanceKm, 2)} km`;
+        main.append(title, subtitle);
+        row.append(main, distance);
+        feed.prepend(row);
+        while (feed.children.length > 20) feed.lastElementChild.remove();
+      }
+
+      function refreshOnlineStates() {
+        const now = Date.now();
+        const cards = Array.from(deviceList.querySelectorAll("[data-telemetry-device-id]"));
+        let onlineCount = 0;
+        for (const card of cards) {
+          const receivedAt = Date.parse(card.querySelector("[data-device-updated]")?.dataset.receivedAt || "");
+          const online = Number.isFinite(receivedAt) && now - receivedAt >= 0 && now - receivedAt < 15000;
+          const badge = card.querySelector("[data-device-online]");
+          if (badge) {
+            badge.textContent = online ? "EN LÍNEA" : "SIN SEÑAL";
+            badge.classList.toggle("is-offline", !online);
+          }
+          if (online) {
+            onlineCount += 1;
+          } else {
+            setText(card, "[data-device-speed]", "0.0 km/h");
+            setText(card, "[data-device-distance]", "0.00 km");
+            setText(card, "[data-device-ambient]", "0.0 °C");
+            setText(card, "[data-device-humidity]", "0%");
+            setText(card, "[data-device-battery]", "0%");
+            setText(card, "[data-device-odometer]", "0.0 km");
+            setText(card, "[data-device-coordinates]", "Sin señal");
+            const updated = card.querySelector("[data-device-updated]");
+            if (updated && !updated.textContent.startsWith("Última señal")) {
+              updated.textContent = `Última señal · ${updated.textContent}`;
+            }
+            for (const row of feed.querySelectorAll("[data-telemetry-device-id]")) {
+              if (row.dataset.telemetryDeviceId === card.dataset.telemetryDeviceId) row.remove();
+            }
+          }
+        }
+        if (feed.children.length === 0) {
+          feed.innerHTML = '<p id="telemetryFeedEmptyState" class="tc-empty">Los puntos GPS aparecerán al conectar un dispositivo.</p>';
+        }
+        if (cards.length > 0 && onlineCount === 0) {
+          renderSpeed(0);
+          root.querySelector("#telemetryLatestDistance").textContent = "0.00 km";
+          updateCharts({}, false);
+        }
+        refreshCounts();
+      }
+
+      function handleMessage(event) {
+        let payload;
+        try { payload = JSON.parse(event.data); } catch { return; }
+        if (payload.type === "ready") {
+          setStatus("WSS conectado", true);
+        } else if (payload.type === "telemetry_update") {
+          updateDevice(payload.device);
+          addFeedItem(payload.point, payload.device);
+        }
+      }
+
+      function clearTelemetryView() {
+        deviceList.innerHTML = '<p id="telemetryDeviceEmptyState" class="tc-empty">Esperando telemetría en vivo de un dispositivo.</p>';
+        feed.innerHTML = '<p id="telemetryFeedEmptyState" class="tc-empty">Los puntos GPS aparecerán al conectar un dispositivo.</p>';
+        seenEvents.clear();
+        renderSpeed(0);
+        root.querySelector("#telemetryLatestDistance").textContent = "0.00 km";
+        updateCharts({}, false);
+        refreshCounts();
+      }
+
+      function connect() {
+        setStatus("Conectando WSS…", false);
+        socket = new WebSocket(socketUrl);
+        socket.onopen = () => setStatus("Autenticando WSS…", false);
+        socket.onmessage = handleMessage;
+        socket.onerror = () => {
+          setStatus("WSS desconectado", false);
+          clearTelemetryView();
+        };
+        socket.onclose = () => {
+          setStatus("WSS desconectado", false);
+          clearTelemetryView();
+          if (root.isConnected && !pageClosing) {
+            reconnectTimer = window.setTimeout(connect, 3000);
+          }
+        };
+      }
+
+      buildGauge();
+      renderSpeed(0);
+      root.querySelector("#telemetryLatestDistance").textContent = "0.00 km";
+      updateCharts({}, false);
+      renderPie("tcDistributionPie", [
+        { name: "GPS y ubicación", value: 50, color: "#62e8ff", side: "#268baa" },
+        { name: "Clima", value: 25, color: "#9a8bff", side: "#5c51a7" },
+        { name: "Equipo", value: 25, color: "#52e3a8", side: "#1d916e" },
+      ], "Distribución de telemetría: GPS 50 por ciento, clima 25 por ciento, equipo 25 por ciento");
+      window.setInterval(refreshOnlineStates, 1000);
+      window.addEventListener("pagehide", () => {
+        pageClosing = true;
+        window.clearTimeout(reconnectTimer);
+        socket?.close();
+      }, { once: true });
+      connect();
+    })();
+  </script>
+</section>

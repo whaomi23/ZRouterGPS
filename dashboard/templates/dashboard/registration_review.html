@@ -1,0 +1,54 @@
+{% extends "admin/base_site.html" %}
+
+{% block title %}Revisar registro: {{ registration.user.get_full_name }}{% endblock %}
+{% block content %}
+  <p><a href="{% url 'dashboard:registration_review_list' %}">← Solicitudes pendientes</a></p>
+  <h1>Revisar solicitud de {{ registration.user.get_full_name }}</h1>
+
+  {% if messages %}
+    {% for message in messages %}<p class="messagelist">{{ message }}</p>{% endfor %}
+  {% endif %}
+
+  <h2>Datos de la persona</h2>
+  <table>
+    <tbody>
+      <tr><th>Correo</th><td>{{ registration.user.email }}</td></tr>
+      <tr><th>Fecha de nacimiento</th><td>{{ registration.date_of_birth|date:"d/m/Y" }}</td></tr>
+      <tr><th>Teléfono</th><td>{{ registration.phone }}</td></tr>
+      <tr><th>CURP</th><td>{{ registration.curp }}</td></tr>
+      <tr><th>RFC</th><td>{{ registration.rfc }}</td></tr>
+      <tr><th>Identificador INE</th><td>{{ registration.ine_identifier }}</td></tr>
+      <tr><th>Domicilio</th><td>{{ registration.address }}, {{ registration.neighborhood }}, {{ registration.municipality }}, {{ registration.state }}, C.P. {{ registration.postal_code }}</td></tr>
+      <tr><th>Consentimiento de privacidad</th><td>{{ registration.privacy_consent|yesno:"Aceptado,No aceptado" }}</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Datos operativos</h2>
+  <table>
+    <tbody>
+      <tr><th>Función</th><td>{{ registration.get_role_display }}</td></tr>
+      <tr><th>Empresa</th><td>{{ registration.company }}</td></tr>
+      <tr><th>Número de empleado</th><td>{{ registration.employee_number }}</td></tr>
+      <tr><th>Número de licencia</th><td>{{ registration.license_number }}</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Documentación</h2>
+  <ul>
+    {% for label, url in document_links %}
+      <li><a href="{{ url }}">{{ label }} (descarga protegida)</a></li>
+    {% endfor %}
+  </ul>
+
+  <form method="post">
+    {% csrf_token %}
+    <div>
+      <label for="reviewNotes">Notas de revisión (requeridas para rechazar)</label>
+      <textarea id="reviewNotes" name="review_notes" maxlength="1000" rows="3"></textarea>
+    </div>
+    <div class="submit-row">
+      <button type="submit" name="action" value="approved" class="default">Aprobar y habilitar acceso</button>
+      <button type="submit" name="action" value="rejected">Rechazar solicitud</button>
+    </div>
+  </form>
+{% endblock %}

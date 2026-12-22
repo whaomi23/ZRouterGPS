@@ -1,0 +1,117 @@
+<section class="operator-chat-page z-3d-card"
+  data-operator-chat-page
+  data-chat-default="{{ chat_contact.id }}"
+  data-operator-id="{{ request.user.pk }}"
+  data-chat-csrf="{{ csrf_token }}"
+  aria-labelledby="operatorChatHeading">
+  <header class="chat-page-heading">
+    <div class="chat-heading-avatar chat-heading-avatar-private" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5 7.7 7.7 0 0 1-3.4-.8L4 20l1.2-4.1a7.4 7.4 0 0 1-.7-3.2A7.5 7.5 0 0 1 12 5.2h.5a7.5 7.5 0 0 1 7.5 6.3Z"></path></svg>
+    </div>
+    <div class="min-w-0 flex-1">
+      <h2 id="operatorChatHeading">Mensajes directos</h2>
+      <p>Conversaciones privadas entre cuentas activas.</p>
+    </div>
+    <a href="{% url 'dashboard:chat_equipo' %}" class="chat-header-action">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6"></path></svg>
+      Chat del equipo
+    </a>
+  </header>
+
+  <div class="chat-workspace">
+    <aside class="chat-contact-panel" aria-label="Conversaciones">
+      <div class="chat-contact-panel-heading">
+        <div>
+          <h3>Conversaciones</h3>
+          <p>{{ chat_users|length }} cuentas activas</p>
+        </div>
+        <span class="chat-count-badge">{{ chat_users|length }}</span>
+      </div>
+      <label class="chat-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+        <input type="search" placeholder="Buscar operador…" aria-label="Buscar conversación" data-chat-filter>
+      </label>
+      <div class="chat-contact-list" data-chat-contact-list>
+        {% for user in chat_users %}
+          <button type="button"
+            class="chat-contact"
+            data-chat-user="{{ user.id }}"
+            data-chat-name="{{ user.name }}"
+            data-chat-role="{{ user.role }}"
+            data-chat-api-url="{% url 'dashboard:operator_chat_messages' user.id %}"
+            data-chat-send-url="{% url 'dashboard:operator_chat_send' user.id %}"
+            data-chat-hide-url="{% url 'dashboard:operator_chat_hide_conversation' user.id %}"
+            data-chat-page-url="{% url 'dashboard:chat_contact' user.id %}"
+            aria-pressed="{% if user.id == chat_contact.id %}true{% else %}false{% endif %}">
+            <span class="chat-contact-avatar" aria-hidden="true" title="Cuenta activa">
+              <span class="chat-avatar-initial">{{ user.name|slice:":1"|upper }}</span>
+              <span class="chat-avatar-chat-badge">
+                <svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5 7.7 7.7 0 0 1-3.4-.8L4 20l1.2-4.1a7.4 7.4 0 0 1-.7-3.2A7.5 7.5 0 0 1 12 5.2h.5a7.5 7.5 0 0 1 7.5 6.3Z"></path></svg>
+              </span>
+              <span class="chat-avatar-status-dot"></span>
+            </span>
+            <span class="chat-contact-copy">
+              <span class="chat-contact-name">{{ user.name }}</span>
+              <span class="chat-contact-preview">{{ user.role }} · {{ user.code }}</span>
+            </span>
+          </button>
+        {% empty %}
+          <p class="chat-empty-state">No hay otras cuentas activas disponibles.</p>
+        {% endfor %}
+      </div>
+      <p class="chat-contact-footnote">Las conversaciones directas son privadas entre sus participantes.</p>
+    </aside>
+
+    <section class="chat-conversation" aria-label="Conversación directa">
+      <header class="chat-conversation-header">
+        <span class="chat-heading-avatar chat-heading-avatar-small chat-heading-avatar-private chat-contact-active-avatar" data-chat-avatar aria-hidden="true">
+          <span class="chat-avatar-initial" data-chat-avatar-initial>{{ chat_contact.name|slice:":1"|upper }}</span>
+          <span class="chat-avatar-chat-badge">
+            <svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5 7.7 7.7 0 0 1-3.4-.8L4 20l1.2-4.1a7.4 7.4 0 0 1-.7-3.2A7.5 7.5 0 0 1 12 5.2h.5a7.5 7.5 0 0 1 7.5 6.3Z"></path></svg>
+          </span>
+          <span class="chat-avatar-status-dot"></span>
+        </span>
+        <div class="min-w-0 flex-1">
+          <strong data-chat-title>{{ chat_contact.name }}</strong>
+          <span data-chat-subtitle>{{ chat_contact.role }} · Mensajes privados</span>
+        </div>
+        <span class="chat-channel-pill chat-channel-pill-private"><span></span> PRIVADO</span>
+        <button type="button" class="chat-header-icon-button" data-chat-delete-conversation title="Ocultar conversación solo para ti" aria-label="Ocultar conversación solo para ti">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"></path></svg>
+        </button>
+      </header>
+
+      <div class="chat-message-list" data-chat-messages role="log" aria-live="polite" aria-relevant="additions text"></div>
+      <p class="sr-only" data-chat-status aria-hidden="true"></p>
+
+      <form class="chat-composer" data-chat-form>
+        {% csrf_token %}
+        <label class="sr-only" for="operatorChatFiles">Adjuntar archivos</label>
+        <input id="operatorChatFiles" name="attachments" type="file" multiple
+          accept=".jpg,.jpeg,.png,.webp,.gif,.pdf,.docx,.xlsx,image/jpeg,image/png,image/webp,image/gif,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+          class="sr-only" data-chat-attachments>
+        <div class="chat-composer-tools">
+          <label for="operatorChatFiles" class="chat-tool-button" title="Adjuntar archivos" aria-label="Adjuntar archivos">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.4 11.1-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l9.2-9.2a3.7 3.7 0 0 1 5.2 5.2l-9.2 9.2a1.8 1.8 0 0 1-2.6-2.6l8.5-8.5"></path></svg>
+          </label>
+          <span class="chat-file-list" data-chat-file-list>Adjunta imágenes o documentos · hasta 5 archivos, 10 MB c/u</span>
+          <button type="button" class="chat-clear-files" data-chat-clear-files hidden>Quitar archivos</button>
+        </div>
+        <div class="chat-composer-main">
+          <label class="sr-only" for="operatorChatInput">Escribe un mensaje</label>
+          <textarea id="operatorChatInput" name="message" rows="1" maxlength="2000"
+            placeholder="Escribe un mensaje…  ·  Enter para enviar, Shift + Enter para nueva línea"
+            autocomplete="off" data-chat-input></textarea>
+          <button type="submit" class="chat-send-button" data-chat-send aria-label="Enviar mensaje">
+            <span>Enviar</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>
+          </button>
+        </div>
+        <div class="chat-composer-footer">
+          <p data-chat-status-visible role="status" aria-live="polite">Solo tú y el contacto pueden ver esta conversación.</p>
+          <span><span data-chat-character-count>0</span>/2000</span>
+        </div>
+      </form>
+    </section>
+  </div>
+</section>

@@ -1,0 +1,94 @@
+<section class="space-y-4">
+  {% include "dashboard/panels/_module_header.html" %}
+
+  <div class="grid gap-4 lg:grid-cols-3">
+    <div class="z-3d-card space-y-4 rounded-2xl p-4 sm:p-5 lg:col-span-2">
+      <header class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-200">Nueva asignación</p>
+          <h2 class="mt-1 text-base font-extrabold text-white sm:text-lg">Plan de viaje</h2>
+        </div>
+      </header>
+
+      <form class="space-y-4" data-trip-assignment-form data-operator-code="{{ assignment_user.code }}" data-return-url="{% url 'dashboard:usuarios' %}">
+        <input type="hidden" name="operator_code" value="{{ assignment_user.code }}">
+
+        <section class="space-y-3 rounded-2xl border border-white/[0.08] bg-black/15 p-3 sm:p-4" aria-labelledby="tripRouteHeading">
+          <div class="flex items-center gap-2">
+            <span class="h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_10px_rgba(103,232,249,0.7)]" aria-hidden="true"></span>
+            <h3 id="tripRouteHeading" class="text-xs font-bold uppercase tracking-wider text-slate-200">Ruta y horario</h3>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <label class="space-y-1.5 text-xs text-slate-300">
+              <span>Origen</span>
+              <input name="origin" required maxlength="100" placeholder="Ciudad de México" autocomplete="off" class="z-3d-input-well min-h-11 w-full rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-slate-500">
+            </label>
+            <label class="space-y-1.5 text-xs text-slate-300">
+              <span>Destino</span>
+              <input name="destination" required maxlength="100" placeholder="Monterrey, N.L." autocomplete="off" class="z-3d-input-well min-h-11 w-full rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-slate-500">
+            </label>
+            <label class="space-y-1.5 text-xs text-slate-300">
+              <span>Hora de salida</span>
+              <input name="departure_at" type="datetime-local" required class="z-3d-input-well min-h-11 w-full rounded-xl px-3 py-2.5 text-sm text-white">
+            </label>
+            <label class="space-y-1.5 text-xs text-slate-300">
+              <span>Hora de entrada / llegada estimada</span>
+              <input name="arrival_at" type="datetime-local" required class="z-3d-input-well min-h-11 w-full rounded-xl px-3 py-2.5 text-sm text-white">
+            </label>
+          </div>
+        </section>
+
+        <section class="space-y-3 rounded-2xl border border-white/[0.08] bg-black/15 p-3 sm:p-4" aria-labelledby="tripDetailsHeading">
+          <h3 id="tripDetailsHeading" class="text-xs font-bold uppercase tracking-wider text-slate-200">Detalles operativos</h3>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <label class="space-y-1.5 text-xs text-slate-300">
+              <span>Folio del viaje</span>
+              <input name="folio" required maxlength="30" placeholder="TRK-9825X" autocomplete="off" class="z-3d-input-well min-h-11 w-full rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-slate-500">
+            </label>
+            <label class="space-y-1.5 text-xs text-slate-300">
+              <span>Unidad / tráiler</span>
+              <input name="unit" required maxlength="50" placeholder="TR-8848" autocomplete="off" class="z-3d-input-well min-h-11 w-full rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-slate-500">
+            </label>
+            <label class="space-y-1.5 text-xs text-slate-300">
+              <span>Teléfono de contacto</span>
+              <input name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+\(\) \-]{8,20}" required maxlength="20" placeholder="+52 55 1234 5678" class="z-3d-input-well min-h-11 w-full rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-slate-500">
+            </label>
+            <label class="space-y-1.5 text-xs text-slate-300">
+              <span>Aptitud declarada para el viaje</span>
+              <select name="health_status" required class="z-3d-input-well min-h-11 w-full rounded-xl px-3 py-2.5 text-sm text-white">
+                <option value="" selected disabled>Selecciona un estado</option>
+                <option value="fit">Apto para viajar</option>
+                <option value="review">Requiere revisión</option>
+                <option value="unfit">No apto para viajar</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <p class="rounded-xl border border-amber-300/20 bg-amber-400/[0.06] p-3 text-[11px] leading-relaxed text-amber-100/90">
+          Demo local: utiliza datos de prueba. No ingreses teléfonos ni información médica reales; estos datos no se envían a un servidor.
+        </p>
+        <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <a href="{% url 'dashboard:usuarios' %}" class="z-3d-icon-well inline-flex min-h-11 items-center justify-center rounded-xl px-5 py-2.5 text-sm font-bold text-slate-200 hover:text-white">Cancelar</a>
+          <button type="submit" class="z-3d-btn min-h-11 rounded-xl px-5 py-2.5 text-sm font-bold text-white">Confirmar asignación</button>
+        </div>
+      </form>
+    </div>
+
+    <aside class="z-3d-card h-fit space-y-4 rounded-2xl p-4 sm:p-5" aria-label="Operador seleccionado">
+      <div class="flex items-center gap-3">
+        <span class="z-3d-icon-well flex h-11 w-11 shrink-0 items-center justify-center rounded-full" data-inline-icon="usuarios" data-inline-icon-size="w-5 h-5" aria-hidden="true"></span>
+        <div class="min-w-0">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Operador asignado</p>
+          <h2 class="truncate text-sm font-extrabold text-white">{{ assignment_user.name }}</h2>
+        </div>
+      </div>
+      <dl class="space-y-3 border-t border-white/[0.08] pt-3 text-xs">
+        <div class="flex justify-between gap-3"><dt class="text-slate-400">Código</dt><dd class="font-mono text-cyan-200">{{ assignment_user.code }}</dd></div>
+        <div class="flex justify-between gap-3"><dt class="text-slate-400">Función</dt><dd class="text-right text-slate-200">{{ assignment_user.role }}</dd></div>
+        <div class="flex justify-between gap-3"><dt class="text-slate-400">Unidad actual</dt><dd class="text-right text-slate-200">{{ assignment_user.unit }}</dd></div>
+      </dl>
+      <p class="text-[11px] leading-relaxed text-slate-400">Confirma los horarios y la unidad antes de guardar la asignación.</p>
+    </aside>
+  </div>
+</section>

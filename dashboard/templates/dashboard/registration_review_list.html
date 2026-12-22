@@ -1,0 +1,26 @@
+{% extends "admin/base_site.html" %}
+
+{% block title %}Solicitudes de registro pendientes{% endblock %}
+{% block content %}
+  <h1>Solicitudes de registro pendientes</h1>
+  <p>Revisa los datos y documentos antes de habilitar una cuenta.</p>
+  {% if registrations %}
+    <table>
+      <thead><tr><th>Solicitante</th><th>Correo</th><th>Función</th><th>Empresa</th><th>Enviado</th><th></th></tr></thead>
+      <tbody>
+        {% for registration in registrations %}
+          <tr>
+            <td>{{ registration.user.get_full_name }}</td>
+            <td>{{ registration.user.email }}</td>
+            <td>{{ registration.get_role_display }}</td>
+            <td>{{ registration.company }}</td>
+            <td>{{ registration.created_at|date:"d/m/Y H:i" }}</td>
+            <td><a href="{% url 'dashboard:registration_review' registration.pk %}">Revisar</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No hay solicitudes pendientes.</p>
+  {% endif %}
+{% endblock %}

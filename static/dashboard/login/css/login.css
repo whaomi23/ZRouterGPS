@@ -1,0 +1,286 @@
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse 60% 50% at 18% 18%, rgba(139, 92, 246, 0.22), transparent 60%),
+        radial-gradient(ellipse 52% 48% at 78% 22%, rgba(99, 102, 241, 0.16), transparent 62%),
+        radial-gradient(ellipse 55% 45% at 48% 82%, rgba(34, 211, 238, 0.12), transparent 64%),
+        linear-gradient(155deg, #090814 0%, #070812 50%, #05060d 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphic 3D Login Card */
+    .z-login-card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(35, 28, 66, 0.78) 0%, rgba(18, 17, 40, 0.9) 48%, rgba(11, 12, 26, 0.95) 100%);
+      border: 1px solid rgba(167, 139, 250, 0.34);
+      box-shadow:
+        0 6px 0 -1px rgba(6, 5, 16, 0.96),
+        0 32px 72px -18px rgba(0, 0, 0, 0.95),
+        0 0 56px -14px rgba(139, 92, 246, 0.42),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+        inset 0 -2px 0 0 rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    .z-login-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(360px circle at var(--gx, 50%) var(--gy, 15%), rgba(192, 132, 252, 0.14), transparent 70%);
+    }
+
+    .z-registration-file {
+      display: block;
+      min-width: 0;
+      width: 100%;
+      padding: 0.35rem;
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      border-radius: 0.75rem;
+      background: rgba(2, 6, 23, 0.72);
+      color: #cbd5e1;
+      font-size: 0.75rem;
+      line-height: 1.4;
+    }
+
+    .z-registration-file::file-selector-button {
+      margin: 0 0.55rem 0 0;
+      padding: 0.45rem 0.6rem;
+      border: 1px solid rgba(196, 181, 253, 0.35);
+      border-radius: 0.55rem;
+      background: rgba(139, 92, 246, 0.2);
+      color: #ede9fe;
+      font-family: inherit;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .z-registration-file::-webkit-file-upload-button {
+      margin: 0 0.55rem 0 0;
+      padding: 0.45rem 0.6rem;
+      border: 1px solid rgba(196, 181, 253, 0.35);
+      border-radius: 0.55rem;
+      background: rgba(139, 92, 246, 0.2);
+      color: #ede9fe;
+      font-family: inherit;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .z-registration-date {
+      color-scheme: dark;
+      accent-color: #a78bfa;
+      cursor: pointer;
+    }
+
+    .z-registration-date::-webkit-calendar-picker-indicator {
+      margin-right: 0.1rem;
+      padding: 0.4rem;
+      border: 1px solid rgba(196, 181, 253, 0.35);
+      border-radius: 0.55rem;
+      background-color: rgba(139, 92, 246, 0.2);
+      filter: invert(84%) sepia(17%) saturate(1046%) hue-rotate(203deg) brightness(101%);
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .z-registration-date::-webkit-calendar-picker-indicator:hover {
+      border-color: rgba(196, 181, 253, 0.7);
+      background-color: rgba(139, 92, 246, 0.38);
+    }
+
+    .z-registration-select {
+      color-scheme: dark;
+      appearance: none;
+      background-image:
+        linear-gradient(45deg, transparent 50%, #c4b5fd 50%),
+        linear-gradient(135deg, #c4b5fd 50%, transparent 50%);
+      background-position:
+        calc(100% - 17px) 50%,
+        calc(100% - 12px) 50%;
+      background-repeat: no-repeat;
+      background-size: 5px 5px;
+    }
+
+    /* Recessed 3D Input Well */
+    .z-login-input-wrap {
+      background: linear-gradient(180deg, rgba(16, 15, 34, 0.95) 0%, rgba(24, 21, 50, 0.88) 100%);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.65),
+        0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .z-login-input-wrap:focus-within {
+      border-color: rgba(192, 132, 252, 0.85);
+      box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.7),
+        0 0 0 3px rgba(139, 92, 246, 0.22),
+        0 0 20px -4px rgba(168, 85, 247, 0.45);
+    }
+
+    /* 3D Primary Submit Button */
+    .z-login-btn {
+      background: linear-gradient(95deg, #8b5cf6 0%, #9333ea 52%, #7c3aed 100%);
+      border: 1px solid rgba(233, 213, 255, 0.42);
+      box-shadow:
+        0 4px 0 0 #3b0764,
+        0 14px 30px -6px rgba(147, 51, 234, 0.75),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.38);
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), filter 0.16s ease, box-shadow 0.14s ease;
+    }
+
+    .z-login-btn:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1.5px);
+      box-shadow:
+        0 6px 0 0 #3b0764,
+        0 18px 34px -6px rgba(168, 85, 247, 0.88),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .z-login-btn:active {
+      transform: translateY(2px);
+      box-shadow:
+        0 2px 0 0 #3b0764,
+        0 6px 14px -4px rgba(147, 51, 234, 0.65);
+    }
+
+    /* Custom 3D Toggle Switch */
+    .z-toggle-track {
+      width: 40px;
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(30, 27, 56, 0.95);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.7);
+      position: relative;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .z-toggle-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.65);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+    }
+
+    input:checked + .z-toggle-track {
+      background: linear-gradient(90deg, #7c3aed 0%, #a855f7 100%);
+      border-color: rgba(216, 180, 254, 0.65);
+      box-shadow: 0 0 14px rgba(139, 92, 246, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    input:checked + .z-toggle-track .z-toggle-thumb {
+      transform: translateX(18px);
+      background: #ffffff;
+    }
+
+    @keyframes gpsPacketFlow {
+      to { stroke-dashoffset: -64; }
+    }
+
+    @keyframes gpsNodeRipple {
+      0% { transform: scale(0.75); opacity: 0.9; }
+      70% { transform: scale(2.15); opacity: 0.15; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+
+    @keyframes gpsLinkSweep {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(220%); }
+    }
+
+    @keyframes zBackgroundDrift {
+      0% { transform: scale(1.05) translate3d(-0.3%, 0.2%, 0); }
+      50% { transform: scale(1.1) translate3d(0.35%, -0.35%, 0); }
+      100% { transform: scale(1.06) translate3d(-0.15%, 0.25%, 0); }
+    }
+
+    .z-bg-pan {
+      transform-origin: center;
+      animation: zBackgroundDrift 32s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .z-gps-flow {
+      stroke-dasharray: 8 14;
+      animation: gpsPacketFlow 2.6s linear infinite;
+    }
+
+    .z-gps-flow-fast {
+      stroke-dasharray: 6 12;
+      animation: gpsPacketFlow 1.7s linear infinite;
+    }
+
+    .z-node-ripple {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: gpsNodeRipple 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .z-link-beam {
+      position: relative;
+      overflow: hidden;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(168, 85, 247, 0.35), rgba(34, 211, 238, 0.45));
+      border-radius: 999px;
+    }
+
+    .z-link-beam::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, #e9d5ff, #67e8f9, transparent);
+      animation: gpsLinkSweep 2.1s ease-in-out infinite;
+    }
+
+    .z-node-pill {
+      background: linear-gradient(155deg, rgba(25, 22, 54, 0.86) 0%, rgba(11, 13, 28, 0.94) 100%);
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .z-node-pill:hover,
+    .z-node-pill.node-active {
+      transform: translateY(-2px);
+      border-color: rgba(103, 232, 249, 0.72);
+      box-shadow: 0 10px 24px -6px rgba(34, 211, 238, 0.38), 0 0 18px -4px rgba(168, 85, 247, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .z-bg-pan { animation: none !important; transform: none !important; }
+      .z-gps-flow, .z-gps-flow-fast, .z-node-ripple, .z-link-beam::after { animation: none !important; }
+    }
+
+    @media (max-width: 380px) {
+      .z-registration-file::file-selector-button {
+        margin-right: 0.35rem;
+        padding: 0.4rem 0.45rem;
+        font-size: 0.65rem;
+      }
+
+      .z-registration-file::-webkit-file-upload-button {
+        margin-right: 0.35rem;
+        padding: 0.4rem 0.45rem;
+        font-size: 0.65rem;
+      }
+    }

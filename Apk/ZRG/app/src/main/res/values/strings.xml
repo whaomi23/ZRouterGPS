@@ -1,0 +1,41 @@
+<resources>
+    <string name="app_name">ZRouter GPS</string>
+    <string name="accessibility_service_name">Eventos de ZRouter GPS</string>
+    <string name="accessibility_service_description">Reacciona a cambios de pantalla dentro de ZRouter GPS. No lee ni recopila contenido de otras aplicaciones.</string>
+    <string name="tracking_channel_name">Seguimiento GPS</string>
+    <string name="tracking_notification_title">Seguimiento activo</string>
+    <string name="tracking_notification_text">ZRouter está enviando ubicación al servidor configurado.</string>
+    <string name="navigation_home">Inicio</string>
+    <string name="navigation_map">Mapa</string>
+    <string name="navigation_chat">Chat</string>
+    <string name="navigation_operations">Operaciones</string>
+    <string name="navigation_reports">Reportes y bitácoras</string>
+    <string name="navigation_profile">Perfil</string>
+    <string name="navigation_permissions">Permisos y servicio</string>
+    <string name="navigation_support">Soporte técnico</string>
+    <string name="device_admin_label">Administrador ZRouter MDM</string>
+    <string name="device_admin_description">Permite a Android Enterprise administrar ZRouter en dispositivos propios.</string>
+    <string name="toolbar_open_menu">Abrir menú de navegación</string>
+    <string name="toolbar_notifications">Notificaciones</string>
+    <string name="toolbar_reload">Recargar app</string>
+    <string name="toolbar_tracking_status">Estado del seguimiento: %1$s</string>
+    <string name="toolbar_view_status">Ver seguimiento</string>
+    <string name="splash_loading">Cargando ZRouter GPS</string>
+    <string name="splash_percentage">%1$d%%</string>
+    <string name="splash_percentage_initial">0%</string>
+    <string name="home_speed_label">Velocidad estimada</string>
+    <string name="home_speed_value">%1$.1f km/h</string>
+    <string name="home_speed_unavailable">— km/h</string>
+    <string name="home_motion_detected">Movimiento detectado · aprox.</string>
+    <string name="home_motion_idle">Sensor activo · mueve el teléfono</string>
+    <string name="home_motion_waiting">Estimación por acelerómetro</string>
+    <string name="home_motion_unavailable">Sensor no disponible</string>
+    <string name="home_battery_label">Batería</string>
+    <string name="home_battery_value">%1$d%%</string>
+    <string name="home_metric_unavailable">—</string>
+    <string name="drawer_subtitle">Navegación principal</string>
+    <plurals name="chat_attachment_count">
+        <item quantity="one">%d archivo adjunto</item>
+        <item quantity="other">%d archivos adjuntos</item>
+    </plurals>
+</resources>

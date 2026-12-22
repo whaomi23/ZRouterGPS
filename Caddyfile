@@ -1,0 +1,17 @@
+api.example.com {
+    tls {
+        issuer acme {
+            ca https://acme-v02.api.letsencrypt.org/directory
+            profile shortlived
+        }
+    }
+
+    handle_path /static/* {
+        root * {env.DJANGO_STATIC_ROOT}
+        file_server
+    }
+
+    handle {
+        reverse_proxy 127.0.0.1:8000
+    }
+}

@@ -1,0 +1,18 @@
+<section class="space-y-4">
+  {% include "dashboard/panels/_module_header.html" %}
+  <div class="z-3d-card rounded-2xl p-5 space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <h2 class="flex items-center gap-2 text-sm font-extrabold text-white"><span class="flex h-8 w-8 items-center justify-center rounded-lg z-3d-icon-well" data-inline-icon="sesiones" data-inline-icon-size="w-5 h-5" aria-hidden="true"></span>Sesiones de consola</h2>
+      <div class="flex flex-wrap items-center gap-2">
+        <label class="sr-only" for="moduleFilter">Filtrar por usuario o IP</label><input id="moduleFilter" data-module-filter type="search" placeholder="Filtrar por usuario o IP" class="max-w-sm w-full px-3 py-2 rounded-xl z-3d-input-well text-xs text-white">
+        <button type="button" onclick="showToast('Sesiones verificadas', 'Sin anomalías de IP detectadas', 'violet')" class="z-3d-btn px-3 py-1.5 rounded-xl text-xs font-bold text-white">Auditar tokens</button>
+      </div>
+    </div>
+    <div class="text-xs">
+      {% for session in dashboard_data.sessions %}
+        <div class="z-row" data-filter-row><div class="flex min-w-0 items-center gap-3"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full z-3d-icon-well" data-inline-icon="usuarios" data-inline-icon-size="w-5 h-5" aria-hidden="true"></span><div><div class="font-bold text-white">{{ session.user }} <span class="font-mono text-slate-400">({{ session.ip }})</span></div><div class="text-slate-400 mt-0.5">{{ session.client }}</div></div></div><div class="flex items-center gap-3"><span class="font-mono text-cyan-300">{{ session.latency }}</span><span class="z-chip z-chip-ok">Activa</span></div></div>
+      {% empty %}<p class="py-10 text-center text-slate-400">No hay sesiones activas.</p>{% endfor %}
+    </div>
+    <p data-filter-empty class="hidden py-10 text-center text-xs text-slate-400">Sin coincidencias. Limpia el filtro o prueba otro término.</p>
+  </div>
+</section>

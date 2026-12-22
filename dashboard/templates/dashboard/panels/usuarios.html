@@ -1,0 +1,265 @@
+{% load static %}
+<section class="space-y-3 z-users-panel">
+  {% if messages %}
+    {% for message in messages %}
+      <p role="status" class="rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">{{ message }}</p>
+    {% endfor %}
+  {% endif %}
+
+  {% if request.user.is_staff %}
+    <p id="dashboardVueFallback" class="z-user-feedback" role="status">Cargando el directorio interactivo…</p>
+    <div id="app-dashboard" class="space-y-3" v-cloak data-users-endpoint="{% url 'dashboard:users_json' %}">
+    <form class="hidden" aria-hidden="true">{% csrf_token %}</form>
+    <header class="z-users-page-header">
+      <div class="z-users-page-brand">
+        <span class="z-user-brand-icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 15c0-6 10.7-11 24-11s24 5 24 11-10.7 11-24 11S8 21 8 15Z"/>
+            <path d="M8 15v34c0 6 10.7 11 24 11s24-5 24-11V15M8 32c0 6 10.7 11 24 11s24-5 24-11M8 49c0 6 10.7 11 24 11s24-5 24-11"/>
+          </svg>
+        </span>
+        <span class="z-users-heading-divider" aria-hidden="true"></span>
+        <span>
+          <h1>Usuarios</h1>
+          <span class="z-users-heading-subtitle">Gestiona los usuarios registrados en tu sistema</span>
+        </span>
+      </div>
+      <div class="z-users-header-actions">
+        {% if pending_registration_count %}
+          <a href="{% url 'dashboard:registration_review_list' %}" class="z-user-pending-link">
+            Revisar solicitudes <span>{{ pending_registration_count }}</span>
+          </a>
+        {% endif %}
+        <a href="{% url 'dashboard:dashboard_user_create' %}" class="z-user-create-button">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Crear usuario
+        </a>
+      </div>
+    </header>
+
+    <div class="z-user-metrics">
+      <article class="z-user-metric-card tone-users z-3d-card z-mosaic-panel z-3d-interactive" @mousemove="tiltUserCard" @mouseleave="resetUserCardTilt">
+        <span class="z-user-metric-icon" aria-hidden="true"><img src="{% static 'dashboard/commandcenter/icons/user-silhouette-glassmorphic.svg' %}" alt=""></span>
+        <span class="z-user-metric-copy"><strong>[[ metrics.total ]]</strong><span>Total usuarios</span></span>
+        <svg class="z-user-sparkline" viewBox="0 0 100 34" fill="none" aria-hidden="true"><path d="M2 28c10 0 10-5 18-5s9 4 17 2 9-13 18-12 10 12 18 8 10-13 18-13 8 8 17 5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      </article>
+      <article class="z-user-metric-card tone-active z-3d-card z-mosaic-panel z-3d-interactive" @mousemove="tiltUserCard" @mouseleave="resetUserCardTilt">
+        <span class="z-user-metric-icon" aria-hidden="true"><img src="{% static 'dashboard/commandcenter/icons/icono-escudo-verificado-2d-glassmorphic.svg' %}" alt=""></span>
+        <span class="z-user-metric-copy"><strong>[[ metrics.active ]]</strong><span>Usuarios activos</span></span>
+        <svg class="z-user-sparkline" viewBox="0 0 100 34" fill="none" aria-hidden="true"><path d="M2 28c11 0 10-4 18-4s10 5 18 3 8-12 17-11 10 12 18 8 10-13 18-13 8 8 17 5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      </article>
+      <article class="z-user-metric-card tone-admin z-3d-card z-mosaic-panel z-3d-interactive" @mousemove="tiltUserCard" @mouseleave="resetUserCardTilt">
+        <span class="z-user-metric-icon" aria-hidden="true"><img src="{% static 'dashboard/commandcenter/icons/icono-corona-2d-glassmorphic-amarillo.svg' %}" alt=""></span>
+        <span class="z-user-metric-copy"><strong>[[ metrics.superusers ]]</strong><span>Superusuarios</span></span>
+        <svg class="z-user-sparkline" viewBox="0 0 100 34" fill="none" aria-hidden="true"><path d="M2 28c11 0 10-4 18-4s10 5 18 3 8-12 17-11 10 12 18 8 10-13 18-13 8 8 17 5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      </article>
+      <article class="z-user-metric-card tone-latest z-3d-card z-mosaic-panel z-3d-interactive" @mousemove="tiltUserCard" @mouseleave="resetUserCardTilt">
+        <span class="z-user-metric-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+        <span class="z-user-metric-copy"><span>Último registro</span><strong class="z-user-latest-date">[[ formatDate(metrics.latestRegistration) ]]</strong></span>
+        <svg class="z-user-clock-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      </article>
+    </div>
+
+    <section class="z-user-controls-card z-3d-card z-mosaic-panel z-3d-interactive" aria-label="Búsqueda y actualización de usuarios" @mousemove="tiltUserCard" @mouseleave="resetUserCardTilt">
+      <div class="z-user-toolbar">
+        <label class="sr-only" for="moduleFilter">Buscar por correo o usuario</label>
+        <button v-if="!searchOpen" ref="searchToggle" type="button" class="z-user-search-toggle" aria-label="Abrir búsqueda" aria-controls="moduleFilter" :aria-expanded="searchOpen" @click="openSearch">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <div v-else class="z-user-search">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input id="moduleFilter" ref="userSearch" data-user-filter type="search" v-model.trim="search" @input="currentPage = 1" @keydown.esc.prevent="closeSearch" placeholder="Buscar por correo o usuario..." autocomplete="off">
+          <button type="button" class="z-user-search-close" aria-label="Cerrar búsqueda" @click="closeSearch">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <details class="z-user-filter-menu">
+          <summary>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7v5l-4 2v-7L4 5Z"/></svg>
+            Filtros
+            <svg class="z-user-filter-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="z-user-filter-panel">
+            <fieldset>
+              <legend>Estado</legend>
+              <label><input type="checkbox" data-user-status-filter="active" value="active" v-model="selectedStatuses"> Activos</label>
+              <label><input type="checkbox" data-user-status-filter="inactive" value="inactive" v-model="selectedStatuses"> Inactivos</label>
+            </fieldset>
+            <fieldset>
+              <legend>Rol</legend>
+              <label><input type="checkbox" data-user-role-filter="user" value="user" v-model="selectedRoles"> Usuarios</label>
+              <label><input type="checkbox" data-user-role-filter="staff" value="staff" v-model="selectedRoles"> Personal autorizado</label>
+              <label><input type="checkbox" data-user-role-filter="superuser" value="superuser" v-model="selectedRoles"> Superusuarios</label>
+            </fieldset>
+            <button type="button" data-user-filter-reset @click="resetFilters">Limpiar filtros</button>
+          </div>
+        </details>
+      </div>
+
+      <div class="z-user-search-divider" aria-hidden="true"></div>
+
+      <div class="z-user-sync-row">
+        <p v-if="loadError" class="z-user-feedback is-error" role="alert">
+          <span class="z-user-feedback-icon" aria-hidden="true">!</span>
+          [[ loadError ]]
+        </p>
+        <p v-else class="z-user-feedback" role="status">
+          <span class="z-user-feedback-icon" :class="{ 'is-loading': loading, 'is-success': refreshedAt && !loading }" aria-hidden="true">[[ loading ? '↻' : (refreshedAt ? '✓' : 'i') ]]</span>
+          <span class="z-user-feedback-copy">
+            <strong>[[ loading ? 'Actualizando el directorio…' : (refreshedAt ? 'Datos actualizados:' : 'Directorio de usuarios listo') ]]</strong>
+            <time v-if="refreshedAt && !loading">[[ refreshedAt ]]</time>
+          </span>
+        </p>
+        <button type="button" class="z-user-refresh-button" @click="refreshUsers" :disabled="loading" :aria-busy="loading">
+          <span aria-hidden="true">↻</span>
+          [[ loading ? 'Actualizando…' : 'Actualizar' ]]
+        </button>
+      </div>
+    </section>
+    <div class="z-user-table" data-user-table role="table" aria-label="Usuarios registrados">
+      <div class="z-user-table-head" role="row">
+        <div role="columnheader" data-user-sort-header="email" :aria-sort="sortOrder('email')"><button type="button" data-user-sort="email" @click="sortBy('email')">Usuario <span data-user-sort-indicator aria-hidden="true">[[ sortIndicator('email') ]]</span></button></div>
+        <div role="columnheader">Rol</div>
+        <div role="columnheader" data-user-sort-header="joined" :aria-sort="sortOrder('joined')"><button type="button" data-user-sort="joined" @click="sortBy('joined')">Registro <span data-user-sort-indicator aria-hidden="true">[[ sortIndicator('joined') ]]</span></button></div>
+        <div role="columnheader">Estado</div>
+        <div role="columnheader">Acciones</div>
+      </div>
+      <div class="z-user-table-body" data-user-rows role="rowgroup">
+        <article class="z-user-table-row z-3d-card z-mosaic-panel z-3d-interactive" data-user-row role="row" v-for="account in paginatedUsers" :key="account.id" :data-role="roleKey(account)" :data-status="account.is_active ? 'active' : 'inactive'" @mousemove="tiltUserCard" @mouseleave="resetUserCardTilt">
+            <div class="z-user-account-cell" role="cell">
+              <span class="z-user-avatar" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.3"/><path d="M4 21a8 8 0 0 1 16 0z"/></svg>
+                <span class="z-user-avatar-indicator" :class="account.is_active ? 'is-active' : 'is-inactive'"></span>
+              </span>
+              <span class="min-w-0">
+                <span class="block break-all text-sm font-extrabold text-white">[[ account.email || account.username ]]</span>
+                <span class="mt-1 block text-xs text-slate-400">[[ account.role_label ]]</span>
+              </span>
+            </div>
+            <div class="z-user-role-cell" role="cell">
+              <span class="z-user-role-chip" :class="account.is_superuser ? 'is-superuser' : (account.is_staff ? 'is-staff' : '')">
+                [[ account.role_label ]]
+              </span>
+            </div>
+            <div class="z-user-date-cell" role="cell">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <time>[[ formatDate(account.date_joined) ]]</time>
+            </div>
+            <div class="z-user-status-cell" role="cell">
+              <form v-if="account.can_toggle_status" method="post" :action="account.toggle_url">
+                  <input type="hidden" name="csrfmiddlewaretoken" :value="csrfToken">
+                  <button type="submit" class="z-user-status-button" :class="account.is_active ? 'is-active' : 'is-inactive'" :aria-label="`${account.is_active ? 'Desactivar' : 'Activar'} ${account.email || account.username}`" :title="account.is_active ? 'Desactivar cuenta' : 'Activar cuenta'">
+                    <span aria-hidden="true">
+                      <svg v-if="account.is_active" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                      <svg v-else xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6m0-6 6 6"/></svg>
+                    </span>
+                    [[ account.is_active ? 'Activo' : 'Inactivo' ]]
+                  </button>
+              </form>
+              <span v-else class="z-user-status-label" :class="account.is_active ? 'is-active' : 'is-inactive'">[[ account.is_active ? 'Activo' : 'Inactivo' ]]</span>
+            </div>
+            <div class="z-user-actions-cell" role="cell">
+              <a v-if="account.chat_url" :href="account.chat_url" class="z-user-icon-action is-chat" :aria-label="`Abrir chat con ${account.email || account.username}`" title="Abrir chat">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>
+              </a>
+              <a v-if="account.can_edit" :href="account.edit_url" class="z-user-icon-action is-edit" :aria-label="`Editar ${account.email || account.username}`" title="Editar usuario">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
+              </a>
+              <form v-if="account.can_delete" method="post" :action="account.delete_url" @submit="confirmDelete">
+                    <input type="hidden" name="csrfmiddlewaretoken" :value="csrfToken">
+                    <button type="submit" class="z-user-icon-action is-delete" :aria-label="`Eliminar ${account.email || account.username}`" title="Eliminar usuario">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2m3 0-1 14H6L5 6"/><path d="M10 11v5m4-5v5"/></svg>
+                    </button>
+              </form>
+            </div>
+        </article>
+      </div>
+      <p v-if="filteredUsers.length === 0" data-user-empty class="py-8 text-center text-sm text-slate-400">No hay cuentas que coincidan con los filtros.</p>
+    </div>
+
+    <div class="z-user-table-footer">
+      <p class="z-user-security-note">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg>
+        Mantén tu sistema seguro gestionando los accesos correctamente.
+      </p>
+      <nav class="z-user-pagination" data-user-pagination aria-label="Paginación de usuarios">
+        <button type="button" data-user-page-prev aria-label="Página anterior" :disabled="currentPage <= 1" @click="currentPage--"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <span data-user-page-number aria-current="page">[[ currentPage ]]</span>
+        <button type="button" data-user-page-next aria-label="Página siguiente" :disabled="currentPage >= pageCount" @click="currentPage++"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        <span class="z-user-page-summary" data-user-page-summary>Mostrando [[ firstVisible ]]–[[ lastVisible ]] de [[ filteredUsers.length ]]</span>
+      </nav>
+    </div>
+    </div>
+  {% else %}
+    {% include "dashboard/panels/_module_header.html" %}
+    <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div class="z-3d-card z-mosaic-panel z-3d-interactive flex items-center justify-between gap-3 rounded-2xl p-4">
+        <div><div class="text-[11px] text-slate-400">Totales</div><div class="text-xl font-extrabold text-white">248</div></div>
+        <span class="z-3d-icon-well flex h-11 w-11 shrink-0 items-center justify-center rounded-xl" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 16 16" fill="url(#g3dCyan)" filter="url(#f3dShadow)" class="bi bi-people-fill"><path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6m-5.784 6A2.24 2.24 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.3 6.3 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1zM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5"/></svg>
+        </span>
+      </div>
+      <div class="z-3d-card z-mosaic-panel z-3d-interactive flex items-center justify-between gap-3 rounded-2xl p-4">
+        <div><div class="text-[11px] text-slate-400">En listado</div><div class="text-xl font-extrabold text-white">{{ dashboard_data.users|length }}</div></div>
+        <span class="z-3d-icon-well flex h-11 w-11 shrink-0 items-center justify-center rounded-xl" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 16 16" fill="url(#g3dViolet)" filter="url(#f3dShadow)" class="bi bi-person-vcard-fill"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm9 1.5a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 0-1h-4a.5.5 0 0 0-.5.5M9 8a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 0-1h-4A.5.5 0 0 0 9 8m1 2.5a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 0-1h-3a.5.5 0 0 0-.5.5m-1 2C9 10.567 7.21 9 5 9c-2.086 0-3.8 1.398-3.984 3.181A1 1 0 0 0 2 13h6.96q.04-.245.04-.5M7 6a2 2 0 1 0-4 0 2 2 0 0 0 4 0"/></svg>
+        </span>
+      </div>
+      <div class="z-3d-card z-mosaic-panel z-3d-interactive flex items-center justify-between gap-3 rounded-2xl p-4">
+        <div><div class="text-[11px] text-slate-400">Activos</div><div class="text-xl font-extrabold text-emerald-300">{{ dashboard_data.users|length }}</div></div>
+        <span class="z-3d-icon-well flex h-11 w-11 shrink-0 items-center justify-center rounded-xl" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 16 16" fill="url(#g3dEmerald)" filter="url(#f3dShadow)" class="bi bi-person-check-fill"><path fill-rule="evenodd" d="M15.854 5.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L12.5 7.793l2.646-2.647a.5.5 0 0 1 .708 0"/><path d="M1 14s-1 0-1-1 1-1 6-1 6 4-1 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg>
+        </span>
+      </div>
+      <div class="z-3d-card z-mosaic-panel z-3d-interactive flex items-center justify-between gap-3 rounded-2xl p-4">
+        <div><div class="text-[11px] text-slate-400">Acceso</div><div class="mt-1 text-sm font-bold text-cyan-300">RBAC + 3D</div></div>
+        <span class="z-3d-icon-well flex h-11 w-11 shrink-0 items-center justify-center rounded-xl" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 16 16" fill="url(#g3dCyan)" filter="url(#f3dShadow)" class="bi bi-shield-lock-fill"><path fill-rule="evenodd" d="M8 0c-.69 0-1.843.265-2.928.56-1.11.3-2.229.655-2.887.87a1.54 1.54 0 0 0-1.044 1.262c-.596 4.477.787 7.795 2.465 9.99a11.8 11.8 0 0 0 2.517 2.453c.386.273.744.482 1.048.625.28.132.581.24.829.24s.548-.108.829-.24a7 7 0 0 0 1.048-.625 11.8 11.8 0 0 0 2.517-2.453c1.678-2.195 3.061-5.513 2.465-9.99a1.54 1.54 0 0 0-1.044-1.263C11.843.265 9.69 0 8 0m0 5a1.5 1.5 0 0 1 .5 2.915l.385 1.99a.5.5 0 0 1-.491.595h-.788a.5.5 0 0 1-.49-.595l.384-1.99A1.5 1.5 0 0 1 8 5"/></svg>
+        </span>
+      </div>
+    </div>
+    <div class="z-3d-card z-mosaic-panel space-y-3 rounded-2xl p-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="flex items-center gap-2 text-sm font-extrabold text-white">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 16 16" fill="url(#g3dViolet)" filter="url(#f3dShadow)" class="bi bi-person-vcard-fill" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm9 1.5a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 0-1h-4a.5.5 0 0 0-.5.5M9 8a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 0-1h-4A.5.5 0 0 0 9 8m1 2.5a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 0-1h-3a.5.5 0 0 0-.5.5m-1 2C9 10.567 7.21 9 5 9c-2.086 0-3.8 1.398-3.984 3.181A1 1 0 0 0 2 13h6.96q.04-.245.04-.5M7 6a2 2 0 1 0-4 0 2 2 0 0 0 4 0"/></svg>
+          Directorio operativo (demostración)
+        </h2>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="{% url 'dashboard:dashboard_user_create' %}" class="z-3d-btn inline-flex items-center gap-2 rounded-lg px-3 py-2 text-[11px] font-bold text-white"><span aria-hidden="true">+</span> Crear usuario</a>
+          {% if chat_default_user %}<a href="{% url 'dashboard:chat_contact' chat_default_user.id %}" class="z-3d-icon-well rounded-lg px-3 py-2 text-[11px] font-bold text-violet-100 hover:text-white">Chat compartido</a>{% endif %}
+          <label class="sr-only" for="moduleFilter">Filtrar usuarios</label>
+          <div class="flex w-full max-w-sm items-center gap-2 rounded-xl z-3d-input-well px-3 py-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="url(#g3dCyan)" aria-hidden="true"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/></svg>
+            <input id="moduleFilter" data-module-filter type="search" placeholder="Filtrar usuarios por correo" class="w-full bg-transparent text-xs text-white placeholder:text-slate-400 focus:outline-none">
+          </div>
+        </div>
+      </div>
+      <p class="text-xs leading-relaxed text-amber-200">Los registros de abajo son datos de demostración. Inicia sesión como administrador para consultar las cuentas reales de PostgreSQL.</p>
+      <div class="z-user-demo-grid">
+        {% for user in dashboard_data.users %}
+          <article class="z-user-demo-card z-3d-card z-mosaic-panel z-3d-interactive" data-filter-row>
+            <div class="flex min-w-0 items-center gap-3">
+              <span class="z-3d-icon-well flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-cyan-200" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 16 16" fill="url(#g3dCyan)" filter="url(#f3dShadow)" class="bi bi-person-fill"><path d="M3 14s-1 0-1-1 1-1 6-1 6 4-1 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg>
+              </span>
+              <div class="min-w-0"><span class="font-bold text-white">{{ user.name }}</span><span class="ml-2 font-mono text-[11px] text-violet-300">{{ user.code }}</span><div class="mt-0.5 text-slate-400">{{ user.role }} · {{ user.unit }}</div></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-end gap-2">
+              <div class="hidden basis-full flex-wrap justify-end gap-1.5" data-trip-assignment-list="{{ user.code }}" data-trip-assignment-user-name="{{ user.name }}" aria-live="polite"></div>
+              <span class="inline-flex items-center gap-2 rounded-full border border-white/10 glass py-1 pl-1 pr-3 text-[11px] font-bold text-emerald-100 shadow-card">
+                <span class="icon-3d tone-lime flex h-8 w-8 items-center justify-center rounded-full" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                Activo
+              </span>
+              <a href="{% url 'dashboard:asignar_viaje' user.code %}" class="z-3d-btn inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-bold text-white" data-trip-assignment-user-code="{{ user.code }}" data-trip-assignment-user-name="{{ user.name }}"><span data-inline-icon="truck" data-inline-icon-size="w-4 h-4" aria-hidden="true"></span>Asignar viaje</a>
+              <a href="{% if user.chat_url %}{{ user.chat_url }}{% else %}{% url 'dashboard:chat_operador' %}{% endif %}" class="group inline-flex items-center gap-2 rounded-full border border-white/10 glass py-1.5 pl-1.5 pr-3 text-[11px] font-bold text-violet-100 shadow-card hover:text-white" aria-label="Abrir chat">
+                <span class="icon-3d tone-signal flex h-8 w-8 items-center justify-center rounded-full" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></span>
+                Abrir chat
+              </a>
+            </div>
+          </article>
+        {% empty %}<p class="py-10 text-center text-slate-400">No hay usuarios registrados.</p>{% endfor %}
+      </div>
+      <p data-filter-empty class="hidden py-10 text-center text-xs text-slate-400">Sin coincidencias. Limpia el filtro o prueba otro término.</p>
+    </div>
+  {% endif %}
+</section>

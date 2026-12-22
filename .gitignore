@@ -1,0 +1,49 @@
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+**/google-services*.json
+
+# Local databases, uploads, and generated static output
+*.sqlite3
+*.db
+private_uploads/
+**/private_uploads/
+staticfiles/
+media/
+
+# Python environments and caches
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Android/Gradle outputs and local SDK configuration
+.gradle/
+**/.gradle/
+build/
+**/build/
+.kotlin/
+**/.kotlin/
+local.properties
+**/local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# IDE state, crash dumps, and logs
+.idea/
+**/.idea/
+.vscode/
+**/.vscode/
+*.iml
+*.log
+hs_err_pid*.log
+replay_pid*.log
+.DS_Store
+Thumbs.db

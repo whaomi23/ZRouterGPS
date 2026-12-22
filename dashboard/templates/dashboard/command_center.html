@@ -1,0 +1,376 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ panel_title }} — Zrouter Panel de Control</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://cdn-uicons.flaticon.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/3.0.0/uicons-solid-rounded/css/uicons-solid-rounded.css" />
+  {{ nav_items|json_script:"dashboardNavItems" }}
+  {{ initial_state|json_script:"dashboardInitialState" }}
+  {% if enable_vue_users %}
+    {{ database_users|json_script:"dashboardUsers" }}
+    {{ dashboard_user_metrics|json_script:"dashboardUserMetrics" }}
+  {% endif %}
+  <script src="{% static 'dashboard/commandcenter/js/tailwind-config.js' %}"></script>
+  <link rel="stylesheet" href="{% static 'dashboard/commandcenter/css/foundation.css' %}" />
+  <link rel="stylesheet" href="{% static 'dashboard/commandcenter/css/components.css' %}?v=chat-team-neon-full-21" />
+  <link rel="stylesheet" href="{% static 'dashboard/commandcenter/css/layout.css' %}?v=dashboard-kpi-tilt-1" />
+  <link rel="stylesheet" href="{% static 'dashboard/commandcenter/css/minimal-theme.css' %}?v=dashboard-sidebar-scroll-hidden-2" />
+</head>
+<body data-active-view="{{ active_panel|escape }}" class="text-slate-100 antialiased selection:bg-violet-500/35 selection:text-violet-100">
+  <div class="z-3d-stage-grid" aria-hidden="true"></div>
+  <a href="#viewContainer" class="skip-link">Saltar al contenido</a>
+  <!-- Sculpted 3D SVG Gradients & Filters Pool -->
+  <svg width="0" height="0" class="sr-only" aria-hidden="true">
+    <defs>
+      <linearGradient id="g3dViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f3e8ff" />
+        <stop offset="35%" stop-color="#a855f7" />
+        <stop offset="100%" stop-color="#4c1d95" />
+      </linearGradient>
+      <linearGradient id="g3dVioletDark" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#7e22ce" />
+        <stop offset="100%" stop-color="#2e1065" />
+      </linearGradient>
+      <linearGradient id="g3dIndigo" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#e0e7ff" />
+        <stop offset="40%" stop-color="#6366f1" />
+        <stop offset="100%" stop-color="#312e81" />
+      </linearGradient>
+      <linearGradient id="g3dEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#d1fae5" />
+        <stop offset="38%" stop-color="#10b981" />
+        <stop offset="100%" stop-color="#065f46" />
+      </linearGradient>
+      <linearGradient id="g3dAmber" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fef3c7" />
+        <stop offset="40%" stop-color="#f59e0b" />
+        <stop offset="100%" stop-color="#92400e" />
+      </linearGradient>
+      <linearGradient id="g3dSky" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#e0f2fe" />
+        <stop offset="40%" stop-color="#0ea5e9" />
+        <stop offset="100%" stop-color="#075985" />
+      </linearGradient>
+      <linearGradient id="g3dCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#cffafe" />
+        <stop offset="45%" stop-color="#06b6d4" />
+        <stop offset="100%" stop-color="#155e75" />
+      </linearGradient>
+      <filter id="f3dShadow" x="-30%" y="-30%" width="160%" height="160%">
+        <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#020308" flood-opacity="0.86" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Toast / Message Box Container (No native alert/confirm) -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2.5 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- Ctrl+K Command Palette Modal -->
+  <div id="cmdModal" class="fixed inset-0 z-50 hidden items-start justify-center pt-16 sm:pt-24 px-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="cmdModalTitle" onclick="if(event.target===this)closeCmdModal()">
+    <div class="w-full max-w-xl z-3d-card rounded-2xl overflow-hidden border border-violet-400/45">
+      <p id="cmdModalTitle" class="sr-only">Buscar en el panel</p>
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-white/10 bg-[#0d1022]/90">
+        <span id="cmdSearchIcon" class="shrink-0"></span>
+        <input
+          id="cmdModalInput"
+          type="text"
+          placeholder="Buscar sección, operación #TRK-9824X, unidad TR-8847 o ticket..."
+          oninput="renderCmdResults(this.value)"
+          autocomplete="off"
+          aria-controls="cmdResultsList"
+          class="w-full bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none"
+        />
+        <button type="button" onclick="closeCmdModal()" class="z-kbd px-2 py-1 text-[11px] hover:brightness-110 transition">ESC</button>
+      </div>
+      <div id="cmdResultsList" class="max-h-80 overflow-y-auto p-2.5 space-y-1" role="listbox"></div>
+      <div class="px-4 py-2 border-t border-white/10 flex items-center gap-3 text-[10px] text-slate-500">
+        <span><span class="z-kbd">↑↓</span> navegar</span>
+        <span><span class="z-kbd">Enter</span> abrir</span>
+        <span><span class="z-kbd">Esc</span> cerrar</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-30 hidden lg:hidden" onclick="toggleSidebar(false)"></div>
+
+  <div class="relative z-10 min-h-screen flex flex-col lg:flex-row">
+    <!-- LEFT SIDEBAR (252px desktop / 80px collapsed / responsive mobile drawer) -->
+    <aside id="mainSidebar" class="fixed lg:sticky top-0 left-0 z-40 h-[100dvh] w-[280px] max-w-[82vw] lg:w-[280px] shrink-0 z-3d-sidebar-shell flex flex-col px-3.5 py-4 transition-[transform,width,padding] duration-250 ease-out -translate-x-full lg:translate-x-0 backdrop-blur-xl">
+      <!-- Brand Header with Sculpted 3D Cube -->
+      <div class="sidebar-brand-row shrink-0 flex items-center justify-between gap-2 px-1.5 pb-3.5 border-b border-white/[0.08]">
+        <a href="{% url 'dashboard:inicio' %}" class="flex items-center gap-3 text-left group min-w-0">
+          <div class="w-11 h-11 rounded-2xl z-3d-brand-cube flex items-center justify-center shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="url(#g3dCyan)" fill-opacity="0.32" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" filter="url(#f3dShadow)" class="lucide lucide-zap" aria-hidden="true">
+              <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path>
+            </svg>
+          </div>
+          <div class="brand-copy min-w-0">
+            <div class="text-[15px] font-extrabold tracking-tight text-white leading-tight drop-shadow-[0_2px_6px_rgba(139,92,246,0.45)] truncate">Zrouter</div>
+            <div class="text-[11px] font-medium text-violet-300/85 truncate">Panel de Control v3.0.0</div>
+          </div>
+        </a>
+        <button type="button" onclick="toggleSidebar(false)" class="lg:hidden p-2 rounded-xl z-3d-icon-well text-slate-300 hover:text-white shrink-0" aria-label="Cerrar menú">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Scrollable 9 Navigation Modules -->
+      <div class="sidebar-nav-scroll flex-1 min-h-0 overflow-y-auto overflow-x-hidden py-3 pr-3 -mr-1">
+        <div class="sidebar-section-label px-2.5 mb-2 flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-slate-400/90">
+          <span>Módulos</span>
+          <span class="font-mono text-violet-300/75">09</span>
+        </div>
+        <nav id="sidebarNav" class="space-y-[3px]" aria-label="Navegación principal">
+          {% for item in nav_items %}
+            <a href="{{ item.url }}" aria-current="{% if active_panel == item.id %}page{% else %}false{% endif %}" title="{{ item.label }}" class="sidebar-nav-btn w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-150 group {% if active_panel == item.id %}z-3d-nav-active text-white{% else %}text-slate-300/85 hover:text-white hover:bg-white/[0.05] border border-transparent hover:border-violet-400/25 hover:translate-x-0.5{% endif %}">
+              <span class="flex items-center gap-2.5 min-w-0">
+                <span data-nav-icon="{{ item.id }}" class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border {% if active_panel == item.id %}z-3d-icon-well border-violet-300/45{% else %}bg-white/[0.03] border-white/[0.06] group-hover:border-violet-400/30 group-hover:bg-violet-500/10{% endif %}" aria-hidden="true"></span>
+                <span class="nav-label truncate">{{ item.label }}</span>
+              </span>
+              {% if item.badge %}
+                <span class="nav-badge shrink-0 px-1.5 py-0.5 text-[10px] font-mono rounded-md {% if item.badge == 'LIVE' %}bg-emerald-500/20 text-emerald-300 border border-emerald-400/35{% elif active_panel == item.id %}bg-white/20 text-white border border-white/20{% else %}bg-white/[0.05] text-slate-300 border border-white/10{% endif %}">{{ item.badge }}</span>
+              {% endif %}
+            </a>
+          {% endfor %}
+        </nav>
+      </div>
+
+      <!-- Bottom shortcuts + Online Status -->
+      <div class="shrink-0 pt-3 border-t border-white/[0.08] space-y-2.5">
+        <button type="button" class="sidebar-profile-card w-full text-left" onclick="switchView('sesiones')" title="{{ initial_state.operator.name|default:request.user.get_username }}">
+          <span class="sidebar-profile-avatar" aria-hidden="true">
+            {{ initial_state.operator.name|default:request.user.get_username|slice:":1"|upper }}
+          </span>
+          <span class="sidebar-profile-copy min-w-0 flex-1">
+            <span class="block truncate text-xs font-extrabold text-white">{{ initial_state.operator.name|default:request.user.get_username }}</span>
+            <span class="mt-0.5 block truncate text-[10px] text-slate-400">{{ request.user.email|default:initial_state.operator.role|default:"Operador" }}</span>
+          </span>
+          <svg class="sidebar-profile-chevron w-4 h-4 shrink-0 text-violet-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+        </button>
+        <div class="sidebar-extra z-3d-card rounded-2xl p-3 space-y-1.5">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Atajos</div>
+          <button type="button" onclick="openCmdModal('')" class="w-full flex items-center justify-between px-2 py-1.5 rounded-lg hover:bg-white/[0.06] text-left text-[11px] text-slate-300 transition">
+            <span>Buscar en el panel</span>
+            <span class="z-kbd">Ctrl K</span>
+          </button>
+          <a href="{% url 'dashboard:soporte' %}" class="w-full flex items-center justify-between px-2 py-1.5 rounded-lg hover:bg-white/[0.06] text-left text-[11px] text-slate-300 transition">
+            <span>Tickets abiertos</span>
+            <span class="z-chip z-chip-ok !py-0 !px-2 font-mono">3</span>
+          </a>
+        </div>
+
+        <div title="Sistema Online • v3.0.0" class="sidebar-status-pill flex items-center justify-between px-3 py-2 rounded-xl z-3d-input-well border-emerald-400/30 text-xs">
+          <div class="flex items-center gap-2 font-semibold text-emerald-300 min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 pulse-neon shadow-[0_0_8px_#34d399] shrink-0"></span>
+            <span class="nav-label truncate">Sistema Online</span>
+          </div>
+          <span class="sidebar-version font-mono text-[11px] text-slate-300 shrink-0">v3.0.0</span>
+        </div>
+
+        <a
+          href="{% url 'dashboard:logout' %}"
+          title="Cerrar sesión"
+          class="sidebar-nav-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-rose-200 hover:bg-rose-500/10 border border-white/[0.06] hover:border-rose-400/30 transition"
+        >
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-rose-300 shrink-0" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" x2="9" y1="12" y2="12"></line>
+            </svg>
+            <span class="nav-label truncate">Cerrar sesión</span>
+          </span>
+          <span class="nav-badge text-[10px] font-mono text-slate-400">SALIR</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT SHELL -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- TOP BAR -->
+      <header class="sticky top-0 z-20 min-h-16 px-4 sm:px-6 py-2 bg-[#070913]/85 backdrop-blur-xl border-b border-violet-500/20 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.85)] flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 flex-1 min-w-0">
+          <button
+            id="sidebarToggleBtn"
+            type="button"
+            onclick="toggleSidebar()"
+            class="p-2.5 rounded-xl z-3d-icon-well text-slate-200 hover:text-white transition shrink-0"
+            aria-label="Alternar menú lateral"
+            aria-controls="mainSidebar"
+            aria-expanded="true"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true">
+              <path d="M4 5h16"></path>
+              <path d="M4 12h16"></path>
+              <path d="M4 19h16"></path>
+            </svg>
+          </button>
+
+          <div class="hidden md:block min-w-0">
+            <div id="headerBreadcrumb" class="text-[11px] text-slate-500 truncate">Panel / {% if active_panel == "inicio" %}Operación en curso{% else %}{{ panel_title }}{% endif %}</div>
+            <div id="headerTitle" class="text-sm font-extrabold text-white leading-tight truncate">{{ panel_title }}</div>
+          </div>
+
+          <!-- Search Input Triggering Ctrl+K Modal -->
+          <div class="relative w-full max-w-md">
+            <div class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl z-3d-input-well focus-within:border-violet-400/70 focus-within:ring-2 focus-within:ring-violet-500/25 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search text-violet-300 shrink-0" aria-hidden="true">
+                <path d="m21 21-4.34-4.34"></path>
+                <circle cx="11" cy="11" r="8"></circle>
+              </svg>
+              <input
+                id="topbarSearchInput"
+                type="text"
+                placeholder="Buscar módulo, folio o ticket..."
+                onfocus="openCmdModal(this.value)"
+                class="w-full bg-transparent text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none"
+                aria-label="Buscar en el panel"
+              />
+              <button
+                type="button"
+                onclick="openCmdModal('')"
+                class="hidden sm:inline-flex items-center z-kbd hover:brightness-115 shrink-0 transition"
+              >
+                Ctrl + K
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Controls: Notifications, Theme/Contrast Toggle, Profile -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div class="relative">
+            <button
+              type="button"
+              onclick="toggleNotifications()"
+              class="relative p-2.5 rounded-xl z-3d-icon-well text-slate-200 hover:text-white transition"
+              aria-label="Notificaciones"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="url(#g3dViolet)" fill-opacity="0.22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bell" aria-hidden="true">
+                <path d="M10.268 21a2 2 0 0 0 3.464 0"></path>
+                <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path>
+              </svg>
+              <span id="notifBadge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-b from-rose-400 to-pink-600 border border-rose-200/40 text-white text-[10px] font-bold flex items-center justify-center shadow-[0_3px_8px_rgba(244,63,94,0.6)]">
+                3
+              </span>
+            </button>
+
+            <div id="notificationsDropdown" class="hidden absolute right-0 mt-2 w-[22rem] max-w-[calc(100vw-2rem)] z-3d-card rounded-2xl p-3 z-50" role="menu" aria-label="Centro de alertas">
+              <div class="flex items-center justify-between pb-2 mb-2 border-b border-white/10">
+                <span class="text-xs font-bold text-white">Centro de Alertas</span>
+                <button type="button" onclick="markNotificationsRead()" class="text-[11px] font-medium text-violet-300 hover:text-violet-200">Marcar leídas</button>
+              </div>
+              <div class="space-y-2 text-xs">
+                <a href="{% url 'dashboard:inicio' %}" class="block w-full text-left p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:border-violet-400/35 hover:bg-white/[0.07] transition">
+                  <div class="font-semibold text-white">Telemetría #TRK-9824X activa</div>
+                  <div class="text-slate-400 mt-0.5">Corredor CDMX → Monterrey, N.L. • Hace 1 min</div>
+                </a>
+                <a href="{% url 'dashboard:soporte' %}" class="block w-full text-left p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:border-violet-400/35 hover:bg-white/[0.07] transition">
+                  <div class="font-semibold text-white">Ticket de soporte #4521</div>
+                  <div class="text-slate-400 mt-0.5">Diagnóstico unidad TR-8847 • Hace 3 min</div>
+                </a>
+                <a href="{% url 'dashboard:seguridad' %}" class="block w-full text-left p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:border-violet-400/35 hover:bg-white/[0.07] transition">
+                  <div class="font-semibold text-white">Disponibilidad 99.9% verificada</div>
+                  <div class="text-slate-400 mt-0.5">Todos los nodos operativos • Hace 5 min</div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="toggleHighContrast()"
+            class="p-2.5 rounded-xl z-3d-icon-well text-violet-300 hover:text-white transition"
+            title="Alternar modo nocturno / 3D neón"
+            aria-label="Alternar modo nocturno"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="url(#g3dViolet)" fill-opacity="0.25" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon" aria-hidden="true">
+              <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            onclick="switchView('sesiones')"
+            class="flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-full z-3d-icon-well hover:border-violet-400/50 transition text-left"
+          >
+            <img
+              src="https://placehold.co/80x80/4c1d95/f5f3ff?text=CM"
+              onerror="this.onerror=null;this.src='https://placehold.co/80x80/312e81/ffffff?text=OP';"
+              alt="Carlos Méndez"
+              class="w-8 h-8 rounded-full object-cover border border-violet-300/60 z-3d-avatar-frame"
+            />
+            <div class="hidden sm:block leading-tight">
+              <div class="text-xs font-bold text-white">{{ initial_state.operator.name|default:"Carlos Méndez" }}</div>
+              <div class="text-[11px] text-violet-300/80">{{ initial_state.operator.role|default:"Operador" }}</div>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down text-slate-400 hidden sm:block" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- DYNAMIC VIEW CONTAINER -->
+      <main id="viewContainer" class="flex-1 p-4 sm:p-6 pb-24 lg:pb-6 max-w-[1620px] w-full mx-auto space-y-5" tabindex="-1">
+        {% include panel_template %}
+      </main>
+      <footer class="px-4 pb-3 text-right text-[10px] text-slate-500 sm:px-6">
+        <a href="https://www.flaticon.com/uicons" target="_blank" rel="noopener noreferrer" class="hover:text-slate-300">Iconos por Flaticon</a>
+      </footer>
+    </div>
+  </div>
+
+  <nav id="mobileDock" class="lg:hidden fixed bottom-0 inset-x-0 z-30 px-3 pb-[max(0.6rem,env(safe-area-inset-bottom))] pt-2 bg-[#070913]/92 backdrop-blur-xl border-t border-violet-500/20" aria-label="Navegación rápida">
+    <div class="grid grid-cols-5 gap-1">
+      {% for item in nav_items %}
+        {% if item.id == "inicio" or item.id == "websockets" or item.id == "soporte" or item.id == "seguridad" or item.id == "configuracion" %}
+          <a href="{{ item.url }}" class="flex flex-col items-center gap-1 py-1.5 px-1 rounded-xl transition {% if active_panel == item.id %}z-3d-nav-active text-white{% else %}text-slate-400 hover:text-slate-200{% endif %}">
+            <span data-nav-icon="{{ item.id }}" class="flex items-center justify-center" aria-hidden="true"></span>
+            <span class="text-[10px] font-semibold truncate max-w-full">{{ item.label }}</span>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </nav>
+
+  <script defer src="{% static 'dashboard/commandcenter/js/core.js' %}?v=dashboard-server-charts-1"></script>
+  <script defer src="{% static 'dashboard/commandcenter/js/feedback.js' %}?v=dashboard-kpi-tiles-9"></script>
+  <script defer src="{% static 'dashboard/commandcenter/js/navigation.js' %}?v=dashboard-kpi-tiles-9"></script>
+  <script defer src="{% static 'dashboard/commandcenter/js/command-palette.js' %}?v=dashboard-kpi-tiles-9"></script>
+  <script defer src="{% static 'dashboard/commandcenter/js/charts.js' %}?v=dashboard-server-charts-1"></script>
+  {% if active_panel == "inicio" %}
+    <script defer src="https://cdn.amcharts.com/lib/5/index.js"></script>
+    <script defer src="https://cdn.amcharts.com/lib/5/map.js"></script>
+    <script defer src="https://cdn.amcharts.com/lib/5/geodata/worldLow.js"></script>
+    <script defer src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+    <script defer src="https://cdn.amcharts.com/lib/5/themes/ResponsiveMax.js"></script>
+  {% endif %}
+  <script defer src="{% static 'dashboard/commandcenter/js/map.js' %}?v=dashboard-amcharts-globe-1"></script>
+  <script defer src="{% static 'dashboard/commandcenter/js/app.js' %}?v=home-operator-overflow-fit-2"></script>
+  {% if is_operator_chat_page and can_use_shared_chat and chat_contact %}
+    <script defer src="{% static 'dashboard/commandcenter/js/operator-chat.js' %}?v=shared-chat-avatars-5"></script>
+  {% endif %}
+  {% if is_team_chat_page and can_use_shared_chat %}
+    <script defer src="{% static 'dashboard/commandcenter/js/team-chat.js' %}?v=team-chat-neon-avatars-14"></script>
+  {% endif %}
+  <script defer src="{% static 'dashboard/commandcenter/js/trip-assignment.js' %}?v=trip-assignment-3"></script>
+  {% if enable_vue_users %}
+    <script defer src="https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"></script>
+    <script defer src="{% static 'dashboard/commandcenter/js/dashboard-vue.js' %}?v=1"></script>
+  {% endif %}
+</body>
+</html>

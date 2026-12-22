@@ -1,0 +1,28 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.ZRouterGPS" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/zrouter_violet</item>
+        <item name="colorSecondary">@color/zrouter_cyan</item>
+        <item name="android:colorAccent">@color/zrouter_cyan</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">@color/zrouter_background</item>
+        <item name="android:navigationBarColor">@color/zrouter_background</item>
+        <item name="android:windowBackground">@color/zrouter_background</item>
+    </style>
+
+    <style name="Theme.ZRouterGPS" parent="Base.Theme.ZRouterGPS" />
+
+    <style name="ThemeOverlay.ZRouterGPS.MaterialAlertDialog"
+        parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/zrouter_violet</item>
+        <item name="colorSecondary">@color/zrouter_violet</item>
+        <item name="colorSurface">@color/zrouter_dialog</item>
+        <item name="colorOnSurface">@color/white</item>
+        <item name="android:colorBackground">@color/zrouter_dialog</item>
+    </style>
+
+    <style name="Theme.ZRouterGPS.Splash" parent="Theme.ZRouterGPS">
+        <item name="android:windowSplashScreenBackground">@color/zrouter_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_logo</item>
+    </style>
+</resources>

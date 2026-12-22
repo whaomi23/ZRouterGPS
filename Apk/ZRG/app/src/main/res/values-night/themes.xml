@@ -1,0 +1,11 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.ZRouterGPS" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/zrouter_violet</item>
+        <item name="colorSecondary">@color/zrouter_cyan</item>
+        <item name="android:colorAccent">@color/zrouter_cyan</item>
+        <item name="android:statusBarColor">@color/zrouter_background</item>
+        <item name="android:navigationBarColor">@color/zrouter_background</item>
+        <item name="android:windowBackground">@color/zrouter_background</item>
+    </style>
+</resources>

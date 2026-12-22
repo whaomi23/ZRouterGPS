@@ -1,0 +1,24 @@
+<section class="z-3d-hero z-3d-interactive rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+  <div class="flex items-center gap-3 min-w-0 z-3d-lift-sm">
+    <span class="w-10 h-10 rounded-xl z-3d-icon-well flex items-center justify-center font-bold text-violet-200" aria-hidden="true">
+      {% if is_operator_chat_page or is_team_chat_page %}
+        <span data-inline-icon="soporte"></span>
+      {% elif active_panel == "usuarios" %}
+        <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 16 16" fill="url(#g3dCyan)" filter="url(#f3dShadow)" class="bi bi-people-fill">
+          <path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6m-5.784 6A2.24 2.24 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.3 6.3 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1zM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5" />
+        </svg>
+      {% else %}
+        <span data-inline-icon="{{ active_panel }}"></span>
+      {% endif %}
+    </span>
+    <div class="min-w-0">
+      <h1 class="text-lg sm:text-xl font-extrabold text-white">{{ panel_title }}</h1>
+      <p class="text-xs text-slate-400">{{ panel_description }}{% if show_operation_folio %} · {{ operation.folio }}{% endif %}</p>
+    </div>
+  </div>
+  {% if is_trip_assignment or is_operator_chat_page or is_team_chat_page %}
+    <a href="{% url 'dashboard:usuarios' %}" class="z-3d-btn z-3d-lift-sm px-3.5 py-2 rounded-xl text-xs font-bold text-white">Volver a usuarios</a>
+  {% else %}
+    <a href="{% url 'dashboard:inicio' %}" class="z-3d-btn z-3d-lift-sm px-3.5 py-2 rounded-xl text-xs font-bold text-white">Volver a Inicio</a>
+  {% endif %}
+</section>

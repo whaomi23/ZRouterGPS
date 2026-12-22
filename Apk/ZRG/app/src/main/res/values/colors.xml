@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF070611</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="zrouter_background">#080613</color>
+    <color name="zrouter_surface">#141126</color>
+    <color name="zrouter_surface_alt">#1C1833</color>
+    <color name="zrouter_dialog">#24163D</color>
+    <color name="drawer_selected_background">#332A1E4F</color>
+    <color name="zrouter_violet">#9B5CFF</color>
+    <color name="zrouter_cyan">#52E6F3</color>
+    <color name="zrouter_muted">#A7A1BC</color>
+    <color name="zrouter_success">#32D583</color>
+    <color name="zrouter_error">#FF4D4D</color>
+</resources>

@@ -1,0 +1,85 @@
+<svg color="#ffffff" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" overflow="visible">
+<defs>
+<linearGradient id="car-depth-dlg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24">
+<stop offset="0.3" stop-color="#fff"/>
+<stop offset="1" stop-color="#999"/>
+</linearGradient>
+<mask id="car-depth-dl" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28">
+<rect x="-2" y="-2" width="28" height="28" fill="url(#car-depth-dlg)"/>
+</mask>
+</defs>
+<g opacity="0.45">
+<g transform="translate(1.27 1.27)">
+<path d="M3.36 14.34L3.36 11.935L3.574 11.164L5.803 7.448L7.089 6.72L16.911 6.72L18.197 7.448L20.426 11.164L20.64 11.935L20.64 14.34L19.14 15.84L4.86 15.84L3.36 14.34Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M9.12 18.72C9.12 20.045 8.045 21.12 6.72 21.12C5.395 21.12 4.32 20.045 4.32 18.72C4.32 17.395 5.395 16.32 6.72 16.32C8.045 16.32 9.12 17.395 9.12 18.72Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M19.68 18.72C19.68 20.045 18.605 21.12 17.28 21.12C15.955 21.12 14.88 20.045 14.88 18.72C14.88 17.395 15.955 16.32 17.28 16.32C18.605 16.32 19.68 17.395 19.68 18.72Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M3.36 11.52L20.64 11.52" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+</g>
+<g transform="translate(1.13 1.13)">
+<path d="M3.36 14.34L3.36 11.935L3.574 11.164L5.803 7.448L7.089 6.72L16.911 6.72L18.197 7.448L20.426 11.164L20.64 11.935L20.64 14.34L19.14 15.84L4.86 15.84L3.36 14.34Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M9.12 18.72C9.12 20.045 8.045 21.12 6.72 21.12C5.395 21.12 4.32 20.045 4.32 18.72C4.32 17.395 5.395 16.32 6.72 16.32C8.045 16.32 9.12 17.395 9.12 18.72Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M19.68 18.72C19.68 20.045 18.605 21.12 17.28 21.12C15.955 21.12 14.88 20.045 14.88 18.72C14.88 17.395 15.955 16.32 17.28 16.32C18.605 16.32 19.68 17.395 19.68 18.72Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M3.36 11.52L20.64 11.52" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+</g>
+<g transform="translate(0.99 0.99)">
+<path d="M3.36 14.34L3.36 11.935L3.574 11.164L5.803 7.448L7.089 6.72L16.911 6.72L18.197 7.448L20.426 11.164L20.64 11.935L20.64 14.34L19.14 15.84L4.86 15.84L3.36 14.34Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M9.12 18.72C9.12 20.045 8.045 21.12 6.72 21.12C5.395 21.12 4.32 20.045 4.32 18.72C4.32 17.395 5.395 16.32 6.72 16.32C8.045 16.32 9.12 17.395 9.12 18.72Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M19.68 18.72C19.68 20.045 18.605 21.12 17.28 21.12C15.955 21.12 14.88 20.045 14.88 18.72C14.88 17.395 15.955 16.32 17.28 16.32C18.605 16.32 19.68 17.395 19.68 18.72Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M3.36 11.52L20.64 11.52" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+</g>
+<g transform="translate(0.85 0.85)">
+<path d="M3.36 14.34L3.36 11.935L3.574 11.164L5.803 7.448L7.089 6.72L16.911 6.72L18.197 7.448L20.426 11.164L20.64 11.935L20.64 14.34L19.14 15.84L4.86 15.84L3.36 14.34Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M9.12 18.72C9.12 20.045 8.045 21.12 6.72 21.12C5.395 21.12 4.32 20.045 4.32 18.72C4.32 17.395 5.395 16.32 6.72 16.32C8.045 16.32 9.12 17.395 9.12 18.72Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M19.68 18.72C19.68 20.045 18.605 21.12 17.28 21.12C15.955 21.12 14.88 20.045 14.88 18.72C14.88 17.395 15.955 16.32 17.28 16.32C18.605 16.32 19.68 17.395 19.68 18.72Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M3.36 11.52L20.64 11.52" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+</g>
+<g transform="translate(0.71 0.71)">
+<path d="M3.36 14.34L3.36 11.935L3.574 11.164L5.803 7.448L7.089 6.72L16.911 6.72L18.197 7.448L20.426 11.164L20.64 11.935L20.64 14.34L19.14 15.84L4.86 15.84L3.36 14.34Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M9.12 18.72C9.12 20.045 8.045 21.12 6.72 21.12C5.395 21.12 4.32 20.045 4.32 18.72C4.32 17.395 5.395 16.32 6.72 16.32C8.045 16.32 9.12 17.395 9.12 18.72Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M19.68 18.72C19.68 20.045 18.605 21.12 17.28 21.12C15.955 21.12 14.88 20.045 14.88 18.72C14.88 17.395 15.955 16.32 17.28 16.32C18.605 16.32 19.68 17.395 19.68 18.72Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M3.36 11.52L20.64 11.52" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+</g>
+<g transform="translate(0.57 0.57)">
+<path d="M3.36 14.34L3.36 11.935L3.574 11.164L5.803 7.448L7.089 6.72L16.911 6.72L18.197 7.448L20.426 11.164L20.64 11.935L20.64 14.34L19.14 15.84L4.86 15.84L3.36 14.34Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M9.12 18.72C9.12 20.045 8.045 21.12 6.72 21.12C5.395 21.12 4.32 20.045 4.32 18.72C4.32 17.395 5.395 16.32 6.72 16.32C8.045 16.32 9.12 17.395 9.12 18.72Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M19.68 18.72C19.68 20.045 18.605 21.12 17.28 21.12C15.955 21.12 14.88 20.045 14.88 18.72C14.88 17.395 15.955 16.32 17.28 16.32C18.605 16.32 19.68 17.395 19.68 18.72Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M3.36 11.52L20.64 11.52" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+</g>
+<g transform="translate(0.42 0.42)">
+<path d="M3.36 14.34L3.36 11.935L3.574 11.164L5.803 7.448L7.089 6.72L16.911 6.72L18.197 7.448L20.426 11.164L20.64 11.935L20.64 14.34L19.14 15.84L4.86 15.84L3.36 14.34Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M9.12 18.72C9.12 20.045 8.045 21.12 6.72 21.12C5.395 21.12 4.32 20.045 4.32 18.72C4.32 17.395 5.395 16.32 6.72 16.32C8.045 16.32 9.12 17.395 9.12 18.72Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M19.68 18.72C19.68 20.045 18.605 21.12 17.28 21.12C15.955 21.12 14.88 20.045 14.88 18.72C14.88 17.395 15.955 16.32 17.28 16.32C18.605 16.32 19.68 17.395 19.68 18.72Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M3.36 11.52L20.64 11.52" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+</g>
+<g transform="translate(0.28 0.28)">
+<path d="M3.36 14.34L3.36 11.935L3.574 11.164L5.803 7.448L7.089 6.72L16.911 6.72L18.197 7.448L20.426 11.164L20.64 11.935L20.64 14.34L19.14 15.84L4.86 15.84L3.36 14.34Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M9.12 18.72C9.12 20.045 8.045 21.12 6.72 21.12C5.395 21.12 4.32 20.045 4.32 18.72C4.32 17.395 5.395 16.32 6.72 16.32C8.045 16.32 9.12 17.395 9.12 18.72Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M19.68 18.72C19.68 20.045 18.605 21.12 17.28 21.12C15.955 21.12 14.88 20.045 14.88 18.72C14.88 17.395 15.955 16.32 17.28 16.32C18.605 16.32 19.68 17.395 19.68 18.72Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M3.36 11.52L20.64 11.52" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+</g>
+<g transform="translate(0.14 0.14)">
+<path d="M3.36 14.34L3.36 11.935L3.574 11.164L5.803 7.448L7.089 6.72L16.911 6.72L18.197 7.448L20.426 11.164L20.64 11.935L20.64 14.34L19.14 15.84L4.86 15.84L3.36 14.34Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M9.12 18.72C9.12 20.045 8.045 21.12 6.72 21.12C5.395 21.12 4.32 20.045 4.32 18.72C4.32 17.395 5.395 16.32 6.72 16.32C8.045 16.32 9.12 17.395 9.12 18.72Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M19.68 18.72C19.68 20.045 18.605 21.12 17.28 21.12C15.955 21.12 14.88 20.045 14.88 18.72C14.88 17.395 15.955 16.32 17.28 16.32C18.605 16.32 19.68 17.395 19.68 18.72Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M3.36 11.52L20.64 11.52" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/>
+</g>
+</g>
+<g mask="url(#car-depth-dl)">
+<defs>
+<mask id="car-depth-f-k" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+<rect width="24" height="24" fill="#fff"/>
+<path d="M3.36 11.52L20.64 11.52" fill="none" stroke="#000" stroke-width="1.36" stroke-linecap="butt" stroke-linejoin="miter"/>
+</mask>
+<mask id="car-depth-f-o" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28">
+<rect x="-2" y="-2" width="28" height="28" fill="#fff"/>
+<path d="M3.36 14.34L3.36 11.935L3.574 11.164L5.803 7.448L7.089 6.72L16.911 6.72L18.197 7.448L20.426 11.164L20.64 11.935L20.64 14.34L19.14 15.84L4.86 15.84L3.36 14.34Z" fill="#000"/>
+<path d="M9.12 18.72C9.12 20.045 8.045 21.12 6.72 21.12C5.395 21.12 4.32 20.045 4.32 18.72C4.32 17.395 5.395 16.32 6.72 16.32C8.045 16.32 9.12 17.395 9.12 18.72Z" fill="#000"/>
+<path d="M19.68 18.72C19.68 20.045 18.605 21.12 17.28 21.12C15.955 21.12 14.88 20.045 14.88 18.72C14.88 17.395 15.955 16.32 17.28 16.32C18.605 16.32 19.68 17.395 19.68 18.72Z" fill="#000"/>
+</mask>
+</defs>
+<path d="M3.36 14.34L3.36 11.935L3.574 11.164L5.803 7.448L7.089 6.72L16.911 6.72L18.197 7.448L20.426 11.164L20.64 11.935L20.64 14.34L19.14 15.84L4.86 15.84L3.36 14.34Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter" mask="url(#car-depth-f-k)"/>
+<path d="M9.12 18.72C9.12 20.045 8.045 21.12 6.72 21.12C5.395 21.12 4.32 20.045 4.32 18.72C4.32 17.395 5.395 16.32 6.72 16.32C8.045 16.32 9.12 17.395 9.12 18.72Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter" mask="url(#car-depth-f-k)"/>
+<path d="M19.68 18.72C19.68 20.045 18.605 21.12 17.28 21.12C15.955 21.12 14.88 20.045 14.88 18.72C14.88 17.395 15.955 16.32 17.28 16.32C18.605 16.32 19.68 17.395 19.68 18.72Z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter" mask="url(#car-depth-f-k)"/>
+<path d="M3.36 11.52L20.64 11.52" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter" mask="url(#car-depth-f-o)"/>
+</g>
+</svg>

@@ -1,0 +1,264 @@
+{% load static %}
+<section class="space-y-4">
+  {% if can_use_shared_chat %}
+    <section class="home-chat-stories-card z-3d-card z-mosaic-panel rounded-2xl p-3 sm:p-4" aria-label="Accesos rápidos a chats de cuentas activas">
+      {% if chat_users|length > 1 %}
+        <div class="home-chat-carousel-toolbar" data-home-operator-toolbar hidden>
+          <p class="home-chat-carousel-hint">Desliza o usa las flechas para ver a los operadores</p>
+          <div class="home-chat-carousel-controls" role="group" aria-label="Controles del carrusel de operadores">
+            <button type="button" data-home-operator-prev aria-label="Operador anterior" aria-controls="homeOperatorCarousel">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+            </button>
+            <span data-home-operator-count aria-live="polite">1 / {{ chat_users|length }}</span>
+            <button type="button" data-home-operator-next aria-label="Siguiente operador" aria-controls="homeOperatorCarousel">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+            </button>
+          </div>
+        </div>
+      {% endif %}
+      <div class="home-chat-operator-grid" id="homeOperatorCarousel" data-home-operator-carousel aria-label="Carrusel de operadores disponibles">
+        {% for user in chat_users %}
+          <a href="{% url 'dashboard:chat_equipo' %}"
+            class="home-chat-operator-card"
+            data-home-operator-slide
+            data-home-chat-user="{{ user.id }}"
+            aria-label="Abrir chat del equipo desde la tarjeta de {{ user.name }}">
+            <span class="home-chat-operator-map" aria-hidden="true">
+              <span class="home-chat-map-land home-chat-map-land-one"></span>
+              <span class="home-chat-map-land home-chat-map-land-two"></span>
+              <span class="home-chat-map-land home-chat-map-land-three"></span>
+              <span class="home-chat-map-land home-chat-map-land-four"></span>
+            </span>
+            <span class="home-chat-operator-avatar-frame">
+              <span class="home-chat-operator-avatar" aria-hidden="true">{{ user.name|slice:":1"|upper }}</span>
+              <span class="home-chat-operator-status-dot" aria-hidden="true"></span>
+              <span class="home-chat-story-comm" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5 7.7 7.7 0 0 1-3.4-.8L4 20l1.2-4.1a7.4 7.4 0 0 1-.7-3.2A7.5 7.5 0 0 1 12 5.2h.5a7.5 7.5 0 0 1 7.5 6.3Z"></path>
+                </svg>
+              </span>
+            </span>
+            <span class="home-chat-operator-copy">
+              <strong class="home-chat-operator-name">{{ user.name }}</strong>
+              <span class="home-chat-operator-state">
+                <span class="home-chat-lightbulb-well" aria-hidden="true">
+                  <svg class="home-chat-lightbulb" viewBox="0 0 24 24" focusable="false">
+                    <defs>
+                      <linearGradient id="homeBulbGradient{{ user.id }}" x1="0" x2="1" y1="0" y2="1">
+                        <stop offset="0" stop-color="#f0fdf4"></stop>
+                        <stop offset=".42" stop-color="#4ade80"></stop>
+                        <stop offset="1" stop-color="#047857"></stop>
+                      </linearGradient>
+                    </defs>
+                    <path class="home-chat-lightbulb-shell" fill="url(#homeBulbGradient{{ user.id }})" d="M15.1 14.1a6 6 0 1 0-6.2 0c.45.3.75.75.75 1.25V17h4.7v-1.65c0-.5.3-.95.75-1.25Z"></path>
+                    <path class="home-chat-lightbulb-lines" d="M9.7 19h4.6M10.4 21.5h3.2M12 2V1M4.9 4.9l-.7-.7M19.1 4.9l.7-.7M3 11H2M22 11h-1"></path>
+                  </svg>
+                </span>
+                Disponible para chat
+              </span>
+            </span>
+            <span class="home-chat-operator-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="m9 18 6-6-6-6"></path></svg>
+            </span>
+          </a>
+        {% empty %}
+          <p class="home-chat-stories-empty">No hay otras cuentas activas disponibles para chatear.</p>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  <section class="z-3d-hero z-3d-interactive rounded-2xl p-4 sm:p-5 grid grid-cols-1 xl:grid-cols-12 gap-4 items-center">
+    <div class="xl:col-span-6 flex flex-wrap items-center gap-4">
+      {% if operator.avatar %}
+        <img src="{{ operator.avatar }}" alt="{{ operator.name }}" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-violet-300/80 z-3d-avatar-frame">
+      {% else %}
+        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-violet-300/80 z-3d-avatar-frame flex items-center justify-center bg-violet-950 text-2xl font-extrabold text-white" aria-hidden="true">{{ operator.name|slice:":1"|upper }}</div>
+      {% endif %}
+      <div class="min-w-0 flex-1">
+        <span class="z-chip z-chip-ok">{{ operator.status }}</span>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">{{ operator.name }}</h1>
+        <p class="text-xs sm:text-sm text-slate-300">{{ operator.role }} · {{ operator.unit }} · ID: {{ operator.code }}</p>
+      </div>
+      {% if chat_default_user %}
+        <a href="{% url 'dashboard:chat_equipo' %}" class="z-3d-btn inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold text-white">
+          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="url(#g3dCyan)" fill-opacity="0.3" stroke="url(#g3dCyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#f3dShadow)" aria-hidden="true">
+            <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"></path>
+          </svg>
+          Chat del equipo
+        </a>
+      {% endif %}
+    </div>
+    <div class="xl:col-span-6 z-3d-card rounded-2xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="text-sm font-extrabold text-white">Operación {{ operation.folio }}</div>
+          <div class="text-xs font-semibold text-violet-200">{{ operation.origin }} → {{ operation.destination }}</div>
+        </div>
+        <span class="z-chip z-chip-ok">{{ operation.status }}</span>
+      </div>
+      <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+        <span>{{ operation.originShort }}</span>
+        <span class="text-violet-200 font-bold">{{ dashboard_data.operation.progress }}%</span>
+        <span>{{ operation.destShort }}</span>
+      </div>
+      <div class="z-progress" aria-label="Progreso de la operación"><span style="width: {{ dashboard_data.operation.progress }}%"></span></div>
+      <div class="grid grid-cols-3 gap-2.5 pt-2.5 border-t border-white/10 text-xs">
+        <div><div class="text-[10px] uppercase tracking-wider text-slate-400">Inicio</div><div class="font-mono text-[11px] text-white">{{ operation.startDate }}</div></div>
+        <div><div class="text-[10px] uppercase tracking-wider text-slate-400">ETA</div><div class="font-mono text-[11px] text-white">{{ operation.eta }}</div></div>
+        <div><div class="text-[10px] uppercase tracking-wider text-slate-400">Distancia</div><div class="font-mono text-[11px] text-violet-200">{{ operation.distanceKm }} km</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4" aria-label="Indicadores">
+    {% for kpi in kpi_cards %}
+      <a href="{{ kpi.module_url }}" data-kpi-card="{{ kpi.id }}" style="--kpi-accent: {{ kpi.accent }};" class="z-3d-card z-3d-interactive rounded-2xl p-4 grid grid-cols-[minmax(0,1fr)_auto] grid-rows-[auto_1fr] items-center gap-x-3 gap-y-2 group">
+        {% if kpi.id == "vehicles" or kpi.id == "tickets" or kpi.id == "users" or kpi.id == "tasks" %}
+          <img class="kpi-feature-art" src="{% if kpi.id == "vehicles" %}{% static 'dashboard/commandcenter/icons/kpi-vehicles-card.png' %}{% elif kpi.id == "tickets" %}{% static 'dashboard/commandcenter/icons/kpi-tickets-card.png' %}{% elif kpi.id == "users" %}{% static 'dashboard/commandcenter/icons/kpi-users-card.png' %}{% else %}{% static 'dashboard/commandcenter/icons/kpi-tasks-card.png' %}{% endif %}" alt="" aria-hidden="true">
+        {% endif %}
+        <div class="row-span-2 min-w-0 flex flex-col justify-center {% if kpi.id == "vehicles" or kpi.id == "tickets" or kpi.id == "users" or kpi.id == "tasks" %}relative z-10 max-w-[62%]{% endif %}">
+          <div class="text-xs font-semibold text-slate-200">{{ kpi.label }}</div>
+          <div class="mt-2 flex items-baseline gap-2.5">
+            <span class="text-2xl font-extrabold text-white" data-kpi-value="{{ kpi.id }}">{{ kpi.value }}</span>
+            <span class="z-chip z-chip-muted !py-0.5 !px-2 text-[11px] font-bold" style="color: {{ kpi.accent }}; border-color: {{ kpi.accent }}44;">{{ kpi.delta }}</span>
+          </div>
+          <div class="mt-1.5 text-[10px] text-slate-400 group-hover:text-violet-300">Abrir módulo</div>
+        </div>
+        {% if kpi.id != "vehicles" and kpi.id != "tickets" and kpi.id != "users" and kpi.id != "tasks" %}
+          <span class="row-start-1 col-start-2 justify-self-end w-14 h-14 rounded-2xl z-3d-icon-well flex items-center justify-center self-start" data-kpi-icon="{{ kpi.icon }}" aria-hidden="true"></span>
+        {% endif %}
+        <span class="sr-only" data-kpi-chart-label="{{ kpi.label }}">{{ kpi.chart_label }}</span>
+        <span data-kpi-chart="{{ kpi.id }}" class="row-start-2 col-start-2 w-24 h-9 flex items-end justify-end self-end text-[9px] text-slate-500 {% if kpi.id == "vehicles" or kpi.id == "tickets" or kpi.id == "users" or kpi.id == "tasks" %}relative z-10{% endif %}" aria-hidden="true"></span>
+      </a>
+    {% endfor %}
+  </section>
+
+  <section class="z-3d-card z-mosaic-panel rounded-2xl p-4 sm:p-5" aria-labelledby="registeredUsersTitle">
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h2 id="registeredUsersTitle" class="text-sm sm:text-base font-extrabold text-white">Usuarios registrados</h2>
+        <p class="text-[11px] text-slate-400">Cuentas guardadas en PostgreSQL</p>
+      </div>
+      {% if request.user.is_staff %}
+        <a href="{% url 'dashboard:usuarios' %}" class="text-xs font-semibold text-violet-300">Administrar usuarios</a>
+      {% endif %}
+    </div>
+    {% if request.user.is_staff %}
+      <div class="divide-y divide-white/10">
+        {% for account in database_users|slice:":8" %}
+          <div class="flex flex-wrap items-center justify-between gap-2 py-2.5 text-xs">
+            <span class="break-all font-semibold text-white">{{ account.email|default:account.username }}</span>
+            <span class="z-chip {% if account.is_active %}z-chip-ok{% else %}z-chip-info{% endif %}">{% if account.is_active %}Activa{% else %}Inactiva{% endif %}</span>
+          </div>
+        {% empty %}
+          <p class="py-3 text-xs text-slate-400">No hay cuentas en PostgreSQL.</p>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-xs leading-relaxed text-slate-300">Inicia sesión con una cuenta administradora para consultar los usuarios reales.</p>
+      <a href="{% url 'dashboard:login' %}" class="z-3d-btn mt-3 inline-flex rounded-xl px-3.5 py-2 text-xs font-bold text-white">Iniciar sesión de administrador</a>
+    {% endif %}
+  </section>
+
+  <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <div class="lg:col-span-7 z-3d-card z-mosaic-panel z-3d-interactive rounded-2xl p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold text-white">Mapa de Operaciones</h2>
+          <p id="mapTelemetryStatus" class="text-[11px] font-mono text-slate-400">{{ dashboard_data.operation.progress }}% · {{ operation.distanceKm }} km · {{ operation.speedKmh }} km/h</p>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" onclick="focusWaypoint('cdmx')" class="z-kbd">CDMX</button>
+          <button type="button" onclick="focusWaypoint('truck')" class="z-kbd">{{ operation.trailer }}</button>
+          <button type="button" onclick="focusWaypoint('mty')" class="z-kbd">MTY</button>
+          <button id="gpsToggleBtn" type="button" onclick="toggleRealTimeGps()" class="z-chip z-chip-ok">GPS · En tiempo real</button>
+        </div>
+      </div>
+      <div class="relative rounded-2xl overflow-hidden z-3d-input-well border-violet-400/35">
+        <div id="operationsMapGlobe" class="w-full h-56 sm:h-64 block" aria-label="Globo interactivo de seguimiento GPS"></div>
+        <div id="operationsGlobeError" class="hidden absolute inset-0 flex items-center justify-center bg-[#060814]/95 px-6 text-center text-xs text-rose-200" role="alert">
+          No se pudo cargar el globo. Verifica la conexión con el CDN de amCharts.
+        </div>
+      </div>
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="text-slate-400">Ruta activa: <strong class="text-white">{{ operation.origin }} → {{ operation.destination }}</strong></span>
+        <button type="button" onclick="triggerPulseEvent()" class="z-3d-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-white">Emitir pulso GPS</button>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 z-3d-card z-mosaic-panel z-3d-interactive rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <h2 class="text-sm sm:text-base font-extrabold text-white">Estado del Sistema</h2>
+        <span class="z-chip z-chip-ok">{{ dashboard_data.services|length }}/{{ dashboard_data.services|length }} activos</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center my-auto py-2">
+        <div class="sm:col-span-5 flex items-center justify-center">
+          <div class="z-3d-gauge relative w-36 h-36 flex items-center justify-center">
+            <svg class="z-3d-gauge-ring w-36 h-36 -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="47" fill="none" stroke="rgba(4,6,14,0.9)" stroke-width="14" />
+              <circle cx="60" cy="60" r="47" fill="none" stroke="url(#g3dEmerald)" stroke-width="10.5" stroke-dasharray="295.3" stroke-dashoffset="0.3" />
+            </svg>
+            <div class="absolute w-24 h-24 rounded-full z-3d-gauge-core flex flex-col items-center justify-center text-center">
+              <span class="text-xl font-extrabold text-white">99.9%</span>
+              <span class="text-[10px] font-semibold text-emerald-300/90">Disponibilidad</span>
+            </div>
+          </div>
+        </div>
+        <div class="sm:col-span-7 space-y-1.5">
+          {% for service in dashboard_data.services %}
+            <div class="flex items-center justify-between px-2.5 py-2 rounded-xl bg-white/[0.02] border border-white/[0.05] text-xs">
+              <span class="flex items-center gap-2 font-semibold text-slate-200"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>{{ service.name }}</span>
+              <span class="font-mono text-[11px] text-emerald-300/90">{{ service.meta }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="pt-3 mt-2 border-t border-white/[0.08] flex items-center justify-between text-xs text-slate-400">
+        <span>Última actualización</span>
+        <span id="lastUpdateCounter" class="font-mono font-semibold text-emerald-300">Hace 1 seg</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <div class="lg:col-span-4 z-3d-card z-mosaic-panel rounded-2xl p-4 sm:p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-extrabold text-white">Detalles de la Operación</h2>
+        <a href="{% url 'dashboard:organizacion' %}" class="text-xs font-semibold text-violet-300">Ver más</a>
+      </div>
+      <div class="space-y-2 text-xs">
+        <div class="flex justify-between gap-2"><span class="text-slate-400">Tráiler</span><span class="font-mono text-white">{{ operation.trailer }}</span></div>
+        <div class="flex justify-between gap-2"><span class="text-slate-400">Operador</span><span class="text-white">{{ operator.name }}</span></div>
+        <div class="flex justify-between gap-2"><span class="text-slate-400">Mercancía</span><span class="text-violet-200">{{ operation.cargo }}</span></div>
+        <div class="flex justify-between gap-2"><span class="text-slate-400">Cliente</span><span class="text-white">{{ operation.client }}</span></div>
+      </div>
+    </div>
+    <div class="lg:col-span-4 z-3d-card z-mosaic-panel rounded-2xl p-4 sm:p-5">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <h2 class="text-sm font-extrabold text-white">Actividad del Sistema</h2>
+        <span id="activityHoverTooltip" class="hidden z-chip z-chip-info font-mono"></span>
+        <span class="z-chip z-chip-info text-[11px]">POSTGRESQL · 24 H</span>
+      </div>
+      <p class="mb-2 text-[10px] text-slate-500">
+        {% if request.user.is_authenticated %}
+          Reportes {% if request.user.is_staff %}del sistema{% else %}de tu cuenta{% endif %} guardados en PostgreSQL · corte al cargar
+        {% else %}
+          Inicia sesión para consultar reportes guardados en PostgreSQL
+        {% endif %}
+      </p>
+      <svg id="activityChartSvg" class="w-full h-40 block" role="img" aria-label="Reportes de telemetría guardados por hora durante las últimas 24 horas"></svg>
+    </div>
+    <div class="lg:col-span-4 z-3d-card z-mosaic-panel rounded-2xl p-4 sm:p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-extrabold text-white">Registro Reciente</h2>
+        <a href="{% url 'dashboard:websockets' %}" class="text-xs font-semibold text-violet-300">Ver todo</a>
+      </div>
+      <div id="recentFeedList" class="space-y-2">
+        {% for event in dashboard_data.events %}
+          <div class="z-row text-xs"><div><div class="font-semibold text-white">{{ event.title }}</div><div class="text-slate-400 mt-0.5">{{ event.time }}</div></div><span class="text-emerald-300">●</span></div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</section>

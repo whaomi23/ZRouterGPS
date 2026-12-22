@@ -1,0 +1,22 @@
+<section class="space-y-4">
+  {% include "dashboard/panels/_module_header.html" %}
+  {% if can_use_shared_chat %}
+    {% if chat_contact %}
+      {% include "dashboard/panels/_operator_chat.html" %}
+    {% else %}
+      <div class="z-3d-card rounded-2xl p-6 text-center">
+        <h2 class="text-sm font-extrabold text-white">No hay otras cuentas activas</h2>
+        <p class="mt-2 text-xs text-slate-400">Cuando haya otra cuenta activa, aparecerá aquí.</p>
+      </div>
+    {% endif %}
+  {% else %}
+    <div class="z-3d-card rounded-2xl p-6">
+      <h2 class="text-sm font-extrabold text-white">El chat compartido requiere una cuenta autorizada</h2>
+      <p class="mt-2 text-xs text-slate-300">Inicia sesión con una cuenta activa. Las sesiones de demostración no pueden enviar ni consultar mensajes compartidos.</p>
+      <div class="mt-4 flex flex-wrap gap-2">
+        <a href="{% url 'dashboard:login' %}?next={% url 'dashboard:chat_operador' %}" class="z-3d-btn rounded-xl px-4 py-2 text-xs font-bold text-white">Iniciar sesión</a>
+        <a href="{% url 'dashboard:registration' %}" class="z-3d-icon-well rounded-xl px-4 py-2 text-xs font-bold text-slate-100">Solicitar registro</a>
+      </div>
+    </div>
+  {% endif %}
+</section>

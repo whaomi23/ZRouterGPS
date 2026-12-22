@@ -1,0 +1,106 @@
+<svg width="320" height="320" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-[240px] sm:w-[295px] h-auto overflow-visible">
+        <defs>
+          <!-- Sombra ambiental amarilla rgba(250, 204, 21, 0.45) -->
+          <filter id="glow_crown_glass" x="10" y="54" width="280" height="236" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+            <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+            <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"></feColorMatrix>
+            <feOffset dy="20"></feOffset>
+            <feGaussianBlur stdDeviation="18"></feGaussianBlur>
+            <feComposite in2="hardAlpha" operator="out"></feComposite>
+            <feColorMatrix type="matrix" values="0 0 0 0 0.980392 0 0 0 0 0.8 0 0 0 0 0.0823529 0 0 0 0.45 0"></feColorMatrix>
+            <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_cg"></feBlend>
+            <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_cg" result="shape"></feBlend>
+          </filter>
+
+          <!-- Resplandor interno del núcleo #FEF08A -->
+          <filter id="core_glow_cg" x="86" y="72" width="188" height="156" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+            <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+            <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"></feColorMatrix>
+            <feOffset dy="8"></feOffset>
+            <feGaussianBlur stdDeviation="11"></feGaussianBlur>
+            <feComposite in2="hardAlpha" operator="out"></feComposite>
+            <feColorMatrix type="matrix" values="0 0 0 0 0.992157 0 0 0 0 0.941176 0 0 0 0 0.541176 0 0 0 0.65 0"></feColorMatrix>
+            <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_core_cg"></feBlend>
+            <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_core_cg" result="shape"></feBlend>
+          </filter>
+
+          <!-- Sombra interior blanca superior para el detalle en relieve #FACC15 -->
+          <filter id="inner_shadow_cg" x="128" y="106" width="104" height="84" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+            <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+            <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend>
+            <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"></feColorMatrix>
+            <feOffset dy="3.4"></feOffset>
+            <feGaussianBlur stdDeviation="0.9"></feGaussianBlur>
+            <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"></feComposite>
+            <feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.96 0"></feColorMatrix>
+            <feBlend mode="normal" in2="shape" result="effect1_innerShadow_cg"></feBlend>
+          </filter>
+
+          <!-- Gradiente amarillo dorado (#FACC15 -> #FDE047) -->
+          <linearGradient id="grad_yellow_crown_cg" x1="56" y1="90" x2="224" y2="236" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FACC15"></stop>
+            <stop offset="1" stop-color="#FDE047"></stop>
+          </linearGradient>
+
+          <!-- Borde luminoso degradado blanco para la corona base -->
+          <linearGradient id="grad_stroke_bottom_cg" x1="50" y1="234" x2="230" y2="88" gradientUnits="userSpaceOnUse">
+            <stop stop-color="white" stop-opacity="0.43"></stop>
+            <stop offset="0.85" stop-color="white" stop-opacity="0.92"></stop>
+            <stop offset="1" stop-color="white" stop-opacity="0"></stop>
+          </linearGradient>
+
+          <!-- Borde luminoso degradado blanco para la corona frontal de cristal -->
+          <linearGradient id="grad_stroke_top_cg" x1="90" y1="206" x2="270" y2="62" gradientUnits="userSpaceOnUse">
+            <stop stop-color="white" stop-opacity="0.82"></stop>
+            <stop offset="0.85" stop-color="white" stop-opacity="0.45"></stop>
+            <stop offset="1" stop-color="white" stop-opacity="0"></stop>
+          </linearGradient>
+
+          <!-- Silueta de Corona trasera -->
+          <path id="crown_shape_base" d="M52 104L90 142L134 78C137 73.6 143 73.6 146 78L190 142L228 104C232.2 99.8 239.2 103.5 238.2 109.3L222.4 214.3C221.7 219 217.6 222.5 212.9 222.5H67.1C62.4 222.5 58.3 219 57.6 214.3L41.8 109.3C40.8 103.5 47.8 99.8 52 104Z"></path>
+
+          <!-- Silueta de Corona frontal -->
+          <path id="crown_shape_front" d="M92 78L130 116L174 52C177 47.6 183 47.6 186 52L230 116L268 78C272.2 73.8 279.2 77.5 278.2 83.3L262.4 188.3C261.7 193 257.6 196.5 252.9 196.5H107.1C102.4 196.5 98.3 193 97.6 188.3L81.8 83.3C80.8 77.5 87.8 73.8 92 78Z"></path>
+
+          <!-- Recorte interior / detalle en relieve de la corona (#FACC15) -->
+          <path id="crown_inner_relief" d="M132 169H228L232 142L217 156L180 99L143 156L128 142L132 169Z"></path>
+
+          <!-- ClipPath para el desenfoque backdrop-filter de la corona frontal -->
+          <clipPath id="clip_crown_front_cg">
+            <use href="#crown_shape_front"></use>
+          </clipPath>
+        </defs>
+
+        <!-- 1. Sombra ambiental amarilla -->
+        <g filter="url(#glow_crown_glass)">
+          <use href="#crown_shape_base" fill="#EAB308"></use>
+        </g>
+
+        <!-- 2. Capa trasera desplazada en amarillo sólido #EAB308 + Cara superior en degradado #FACC15 -> #FDE047 -->
+        <g id="cg-bottom-layer">
+          <use href="#crown_shape_base" transform="translate(-4, 9)" fill="#EAB308"></use>
+          <use href="#crown_shape_base" fill="url(#grad_yellow_crown_cg)"></use>
+          <use href="#crown_shape_base" stroke="url(#grad_stroke_bottom_cg)" stroke-width="2.6" stroke-linejoin="round"></use>
+        </g>
+
+        <!-- 3. Núcleo interno luminoso (#FEF08A) bajo el cristal -->
+        <g filter="url(#core_glow_cg)">
+          <path d="M108 98L136 126L176 74C178.4 70.9 181.6 70.9 184 74L224 126L252 98C255.2 94.8 260.4 97.6 259.6 102L247.5 174C246.9 177.5 243.8 180 240.2 180H119.8C116.2 180 113.1 177.5 112.5 174L100.4 102C99.6 97.6 104.8 94.8 108 98Z" fill="#FEF08A" fill-opacity="0.88"></path>
+        </g>
+
+        <!-- 4. Capa frontal translúcida de cristal esmerilado -->
+        <g id="cg-glass-layer">
+          <use href="#crown_shape_front" transform="translate(0, 7)" fill="white" fill-opacity="0.34"></use>
+          <foreignObject x="80" y="46" width="200" height="158" clip-path="url(#clip_crown_front_cg)">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); width: 100%; height: 100%;"></div>
+          </foreignObject>
+          <use href="#crown_shape_front" fill="white" fill-opacity="0.5"></use>
+          <use href="#crown_shape_front" stroke="url(#grad_stroke_top_cg)" stroke-width="2.6" stroke-linejoin="round"></use>
+        </g>
+
+        <!-- 5. Detalle interior en relieve (#FACC15 con sombra interior blanca superior) -->
+        <g id="cg-relief-accent" filter="url(#inner_shadow_cg)">
+          <use href="#crown_inner_relief" fill="#FACC15"></use>
+          <use href="#crown_inner_relief" stroke="#FACC15" stroke-width="6" stroke-linejoin="round"></use>
+        </g>
+      </svg>

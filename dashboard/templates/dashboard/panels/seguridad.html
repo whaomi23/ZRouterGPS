@@ -1,0 +1,12 @@
+<section class="space-y-4">
+  {% include "dashboard/panels/_module_header.html" %}
+  <div class="z-3d-card rounded-2xl p-5 space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-3"><h2 class="flex items-center gap-2 text-sm font-extrabold text-white"><span class="flex h-8 w-8 items-center justify-center rounded-lg z-3d-icon-well" data-inline-icon="seguridad" data-inline-icon-size="w-5 h-5" aria-hidden="true"></span>Reglas de perímetro</h2><div class="flex items-center gap-2"><label class="sr-only" for="moduleFilter">Filtrar reglas</label><input id="moduleFilter" data-module-filter type="search" placeholder="Filtrar reglas" class="max-w-sm w-full px-3 py-2 rounded-xl z-3d-input-well text-xs text-white"><span class="z-chip z-chip-ok">SHIELD activo</span></div></div>
+    <div class="text-xs">
+      {% for rule in dashboard_data.firewall_rules %}
+        <div class="z-row" data-filter-row><div class="flex items-center gap-3"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg z-3d-icon-well" data-inline-icon="seguridad" data-inline-icon-size="w-5 h-5" aria-hidden="true"></span><div><div class="font-bold text-white">{{ rule.rule }}</div><div class="font-mono text-[11px] text-slate-400 mt-0.5">Canal: {{ rule.port }}</div></div></div><div class="flex items-center gap-3"><span class="font-mono text-cyan-300">{{ rule.hits }}</span><span class="z-chip z-chip-ok">Activa</span></div></div>
+      {% empty %}<p class="py-10 text-center text-slate-400">No hay reglas configuradas.</p>{% endfor %}
+    </div>
+    <p data-filter-empty class="hidden py-10 text-center text-xs text-slate-400">Sin coincidencias. Limpia el filtro o prueba otro término.</p>
+  </div>
+</section>
